@@ -359,14 +359,6 @@ Local-first iOS bouldering logbook: sessions, grades, photo tagging, on-device p
     </picture>
   </a>
   &nbsp;
-  <a href="https://raw.githubusercontent.com/ajeet-krish/ajeet-krish/main/resume/AjeetKrishResume.pdf">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/btn-resume-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="assets/btn-resume-light.svg">
-      <img src="assets/btn-resume-dark.svg" alt="Resume PDF" width="196" />
-    </picture>
-  </a>
-  &nbsp;
   <a href="mailto:ajeetkrish@icloud.com">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg">

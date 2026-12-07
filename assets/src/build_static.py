@@ -284,7 +284,7 @@ def render_titleblock(theme: dict[str, str]) -> str:
 '''
 
 
-def render_section_rule(index: str, title: str, right_tag: str, theme: dict[str, str]) -> str:
+def render_section_rule(index: str, title: str, theme: dict[str, str]) -> str:
     """Render a full-width Swiss Industrial section rule with vernier ticks."""
     w, h = 860, 38
     # Vernier tick marks along the bottom hairline
@@ -301,7 +301,6 @@ def render_section_rule(index: str, title: str, right_tag: str, theme: dict[str,
   <rect x="0" y="6" width="24" height="18" fill="{theme["accent"]}"/>
   <text x="12" y="18.5" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">{esc(index)}</text>
   <text x="34" y="19.5" font-family="{FONT_SANS}" font-size="13" font-weight="700" letter-spacing="1.6" fill="{theme["ink"]}">{esc(title)}</text>
-  <text x="858" y="19" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="1.1" fill="{theme["muted"]}" text-anchor="end">{esc(right_tag)}</text>
   <line x1="0" y1="32" x2="{w}" y2="32" stroke="{theme["frame"]}" stroke-width="1"/>
   {"".join(ticks)}
 </svg>
@@ -419,7 +418,6 @@ def render_tech_stack(theme: dict[str, str]) -> str:
   <line x1="1" y1="44" x2="{w - 1}" y2="44" stroke="{theme["frame"]}" stroke-width="1"/>
   <line x1="242" y1="44" x2="242" y2="{h - 1}" stroke="{theme["rule"]}" stroke-width="1"/>
   <text x="16" y="27" font-family="{FONT_MONO}" font-size="10" font-weight="700" letter-spacing="1.4" fill="{theme["muted"]}">SPECIFICATION MATRIX &#183; CORE COMPETENCIES</text>
-  <text x="844" y="27" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="1.2" fill="{theme["accent"]}" text-anchor="end">CLASS: MECH-AERO</text>
   {"".join(row_svg)}
 </svg>
 '''
@@ -451,18 +449,17 @@ def main() -> None:
         write_asset(f"tech-stack-{theme_name}.svg", render_tech_stack(theme))
 
         sections = [
-            ("sec-01-featured", "01", "FEATURED SYSTEMS", "03 FLAGSHIP BUILDS"),
-            ("sec-02-catalog", "02", "ENGINEERING CATALOG", "18 REPOSITORIES"),
-            ("sec-03-telemetry", "03", "LIVE TELEMETRY", "GITHUB API · 12H SYNC"),
-            ("sec-04-stack", "04", "SYSTEMS & TOOLCHAIN", "CAD · SOLVERS · GNC · LAB"),
-            ("sec-05-connect", "05", "DISPATCH & LINKS", "OPEN TO OPPORTUNITIES"),
+            ("sec-01-featured", "01", "FEATURED SYSTEMS"),
+            ("sec-02-catalog", "02", "ENGINEERING CATALOG"),
+            ("sec-03-telemetry", "03", "LIVE TELEMETRY"),
+            ("sec-04-stack", "04", "SYSTEMS & TOOLCHAIN"),
+            ("sec-05-connect", "05", "DISPATCH & LINKS"),
         ]
-        for base, idx, title, tag in sections:
-            write_asset(f"{base}-{theme_name}.svg", render_section_rule(idx, title, tag, theme))
+        for base, idx, title in sections:
+            write_asset(f"{base}-{theme_name}.svg", render_section_rule(idx, title, theme))
 
         buttons = [
             ("btn-linkedin", "LINKEDIN", "↗"),
-            ("btn-resume", "RESUME PDF", "↓"),
             ("btn-email", "EMAIL", "→"),
         ]
         for base, label, glyph in buttons:
