@@ -1,8 +1,14 @@
-name: Generate Figures and Snake
+name: Generate Telemetry Figures
 
 on:
   schedule:
     - cron: "23 */12 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - "assets/src/build.py"
+      - ".github/workflows/output.yml"
   workflow_dispatch:
 
 permissions:
@@ -18,25 +24,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: Platane/snk@v3
-        with:
-          github_user_name: ajeet-krish
-          outputs: |
-            dist/github-snake.svg
-            dist/github-snake-dark.svg?palette=github-dark
-
-      - name: Give the runner ownership of dist
-        run: sudo chown -R "$(id -u):$(id -g)" dist
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Generate figures
+      - name: Generate telemetry figures
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OUT_DIR: dist
-        run: python assets/src/build.py
+        run: python3 assets/src/build.py
 
       - uses: crazy-max/ghaction-github-pages@v4
         with:

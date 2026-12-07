@@ -1,79 +1,94 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="200" viewBox="0 0 800 200" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" role="img" aria-label="Ajeet Krishnasamy, technical drawing title block">
-  <title>Ajeet Krishnasamy, technical drawing title block</title>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="230" viewBox="0 0 860 230" role="img" aria-label="Ajeet Krishnasamy, ASME technical drawing title block with animated NACA 2412 airfoil">
+  <title>Ajeet Krishnasamy — Technical Drawing Title Block</title>
+  <style>
+    @keyframes flow {
+      from { stroke-dashoffset: 42; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes tapPulse {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); transform-box: fill-box; transform-origin: center; }
+      50% { opacity: 0.95; transform: scale(1.25); transform-box: fill-box; transform-origin: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
   <defs>
     <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <path d="M 20 0 L 0 0 L 0 20" fill="none" stroke="#D0D7DE" stroke-width="1"/>
+      <path d="M 20 0 L 0 0 L 0 20" fill="none" stroke="#D8DEE4" stroke-width="0.8"/>
     </pattern>
   </defs>
 
-  <!-- Sheet background -->
-  <rect x="0" y="0" width="800" height="200" fill="#FFFFFF"/>
+  <!-- Sheet Background -->
+  <rect x="0" y="0" width="860" height="230" fill="#FFFFFF"/>
 
-  <!-- Left field: 20px technical grid -->
-  <rect x="4" y="4" width="492" height="192" fill="url(#grid)" opacity="0.7"/>
+  <!-- Left Drafting Field -->
+  <rect x="6" y="6" width="530" height="218" fill="url(#grid)" opacity="0.75"/>
+  <g stroke="#57606A" stroke-width="1"><line x1="6" y1="22" x2="14" y2="22"/><line x1="6" y1="208" x2="14" y2="208"/><line x1="268" y1="6" x2="268" y2="12"/><line x1="268" y1="218" x2="268" y2="224"/></g>
 
-  <!-- Orthographic top view of a hex-head bolt -->
-  <g stroke="#0A66C2" stroke-width="0.75" fill="none" stroke-dasharray="14 3 3 3">
-    <line x1="176" y1="100" x2="304" y2="100"/>
-    <line x1="240" y1="52" x2="240" y2="133"/>
-    <line x1="240" y1="143" x2="240" y2="148"/>
+  <!-- Freestream Datum & Chord Line -->
+  <line x1="26" y1="114" x2="518" y2="114" stroke="#6E7781" stroke-width="0.7" stroke-dasharray="6 4" opacity="0.55"/>
+  <line x1="116.36" y1="101.42" x2="446.76" y2="136.14" stroke="#424A53" stroke-width="0.75" stroke-dasharray="10 3 2 3" opacity="0.65"/>
+
+  <!-- Laminar Streamlines -->
+  <path d="M 26 42 C 130 42, 210 34, 310 40 C 390 45, 450 48, 518 46" fill="none" stroke="#424A53" stroke-width="0.95" stroke-opacity="0.42" stroke-dasharray="18 10 4 10" style="animation: flow 3.8s linear 0s infinite;" /><path d="M 26 66 C 120 64, 188 48, 286 52 C 375 56, 445 64, 518 66" fill="none" stroke="#E84E1B" stroke-width="1.25" stroke-opacity="0.85" stroke-dasharray="18 10 4 10" style="animation: flow 3.4s linear -1.1s infinite;" /><path d="M 26 90 C 102 88, 150 68, 244 68 C 345 68, 422 86, 518 92" fill="none" stroke="#424A53" stroke-width="0.95" stroke-opacity="0.42" stroke-dasharray="18 10 4 10" style="animation: flow 3.6s linear -0.5s infinite;" /><path d="M 26 114 C 76 114, 108 106, 134 102" fill="none" stroke="#E84E1B" stroke-width="1.25" stroke-opacity="0.85" stroke-dasharray="18 10 4 10" style="animation: flow 4.2s linear -1.8s infinite;" /><path d="M 378 134 C 428 134, 472 130, 518 128" fill="none" stroke="#424A53" stroke-width="0.95" stroke-opacity="0.42" stroke-dasharray="18 10 4 10" style="animation: flow 4.0s linear -0.7s infinite;" /><path d="M 26 142 C 118 144, 198 156, 294 156 C 385 156, 448 148, 518 146" fill="none" stroke="#424A53" stroke-width="0.95" stroke-opacity="0.42" stroke-dasharray="18 10 4 10" style="animation: flow 4.1s linear -2.2s infinite;" /><path d="M 26 168 C 132 168, 224 176, 326 174 C 412 172, 464 166, 518 164" fill="none" stroke="#424A53" stroke-width="0.95" stroke-opacity="0.42" stroke-dasharray="18 10 4 10" style="animation: flow 4.6s linear -1.4s infinite;" />
+
+  <!-- NACA 2412 Airfoil Section -->
+  <polygon points="134.36,103.32 134.74,101.49 135.88,99.73 137.75,98.04 140.37,96.43 143.72,94.92 147.77,93.52 152.52,92.25 157.94,91.13 163.99,90.17 170.66,89.40 177.89,88.83 185.66,88.47 193.92,88.34 202.62,88.44 211.72,88.79 221.17,89.38 230.91,90.22 240.89,91.30 251.06,92.61 261.29,94.11 271.60,95.78 281.94,97.58 292.26,99.50 302.51,101.53 312.64,103.63 322.59,105.81 332.32,108.02 341.78,110.26 350.92,112.50 359.69,114.72 368.05,116.91 375.97,119.03 383.40,121.08 390.31,123.03 396.66,124.86 402.42,126.56 407.57,128.10 412.09,129.48 415.94,130.67 419.12,131.67 421.61,132.45 423.39,133.02 424.46,133.36 424.82,133.48 424.32,134.19 423.19,134.15 421.32,134.09 418.72,134.01 415.39,133.89 411.37,133.76 406.66,133.59 401.30,133.40 395.31,133.19 388.73,132.95 381.59,132.68 373.92,132.39 365.78,132.08 357.19,131.74 348.21,131.39 338.88,131.02 329.25,130.62 319.37,130.20 309.29,129.77 299.06,129.30 288.73,128.81 278.37,128.29 268.01,127.72 257.72,127.11 247.55,126.45 237.62,125.77 227.90,125.06 218.45,124.32 209.29,123.54 200.49,122.70 192.08,121.81 184.11,120.84 176.61,119.80 169.62,118.68 163.18,117.48 157.32,116.20 152.07,114.84 147.45,113.40 143.50,111.88 140.23,110.29 137.67,108.64 135.83,106.92 134.72,105.15" fill="#F5F6F8" fill-opacity="0.92" stroke="#1B1F24" stroke-width="1.6" stroke-linejoin="round"/>
+
+  <!-- Pressure Tap Nodes & Cp Callout -->
+  <circle cx="185.66" cy="88.47" r="4.8" fill="none" stroke="#E84E1B" stroke-width="0.9" style="animation: tapPulse 2.8s ease-in-out 0.00s infinite;" /><circle cx="185.66" cy="88.47" r="2.1" fill="#E84E1B" /><circle cx="251.06" cy="92.61" r="4.8" fill="none" stroke="#E84E1B" stroke-width="0.9" style="animation: tapPulse 2.8s ease-in-out 0.55s infinite;" /><circle cx="251.06" cy="92.61" r="2.1" fill="#E84E1B" /><circle cx="312.64" cy="103.63" r="4.8" fill="none" stroke="#E84E1B" stroke-width="0.9" style="animation: tapPulse 2.8s ease-in-out 1.10s infinite;" /><circle cx="312.64" cy="103.63" r="2.1" fill="#E84E1B" />
+  <polyline points="251.06,92.61 265.06,68.61 305.06,68.61" fill="none" stroke="#6E7781" stroke-width="0.8"/>
+  <text x="309.06" y="71.61" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" fill="#424A53" letter-spacing="0.8">Cp SUCTION</text>
+
+  <!-- AoA & Specimen Callout -->
+  <text x="20" y="24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" letter-spacing="1.4" fill="#6E7781">SPECIMEN: NACA 2412 · &#945; = 6.0&#176; · Re 1.2&#215;10&#8310;</text>
+  <text x="20" y="210" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" letter-spacing="1.6" fill="#6E7781">TECHNICAL DRAWING &#183; AEROSPACE &amp; MECHANICAL SYSTEMS</text>
+
+  <!-- Outer ASME Sheet Frame -->
+  <rect x="6" y="6" width="848" height="218" fill="none" stroke="#57606A" stroke-width="1.25"/>
+
+  <!-- Right Title Block Panel -->
+  <rect x="536" y="6" width="318" height="218" fill="#F5F6F8" stroke="#57606A" stroke-width="1.25"/>
+  <!-- Braun Safety Orange Accent Bar -->
+  <rect x="536" y="6" width="3.5" height="218" fill="#E84E1B"/>
+
+  <!-- Title Block Horizontal & Vertical Hairlines -->
+  <g stroke="#D8DEE4" stroke-width="1">
+    <line x1="539.5" y1="68" x2="854" y2="68"/>
+    <line x1="539.5" y1="112" x2="854" y2="112"/>
+    <line x1="539.5" y1="156" x2="854" y2="156"/>
+    <line x1="650" y1="68" x2="650" y2="156"/>
+    <line x1="756" y1="68" x2="756" y2="156"/>
   </g>
-  <polygon points="240,67.67 268,83.83 268,116.17 240,132.33 212,116.17 212,83.83" fill="#24292F" fill-opacity="0.05" stroke="#24292F" stroke-width="1.25"/>
-  <circle cx="240" cy="100" r="20" fill="none" stroke="#24292F" stroke-width="0.9" stroke-dasharray="7 2 1.5 2"/>
-  <circle cx="240" cy="100" r="12" fill="none" stroke="#24292F" stroke-width="1"/>
-  <g stroke="#57606A" stroke-width="0.6" fill="none">
-    <line x1="212" y1="119" x2="212" y2="141"/>
-    <line x1="268" y1="119" x2="268" y2="141"/>
-    <line x1="212" y1="138" x2="231" y2="138"/>
-    <line x1="249" y1="138" x2="268" y2="138"/>
-  </g>
-  <polygon points="212,138 218.5,136.3 218.5,139.7" fill="#57606A"/>
-  <polygon points="268,138 261.5,136.3 261.5,139.7" fill="#57606A"/>
-  <text x="240" y="140.8" font-size="8" fill="#57606A" text-anchor="middle">M12</text>
-  <path d="M 250 73.4 L 247.5 69.1 M 250 73.4 L 255 64.7 L 247 64.7" fill="none" stroke="#57606A" stroke-width="0.7"/>
 
-  <!-- Quiet series label -->
-  <text x="20" y="180" font-size="9" letter-spacing="2" fill="#57606A">TECHNICAL DRAWING &#183; PROFILE SERIES</text>
+  <!-- Title Row -->
+  <text x="550" y="24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="8" letter-spacing="1.6" fill="#6E7781">TITLE</text>
+  <text x="550" y="52" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="20.5" font-weight="700" letter-spacing="0.6" fill="#1B1F24">AJEET KRISHNASAMY</text>
 
-  <!-- Sheet frame -->
-  <rect x="4" y="4" width="792" height="192" fill="none" stroke="#24292F" stroke-width="1.5"/>
-  <line x1="496" y1="4" x2="496" y2="56" stroke="#24292F" stroke-width="1"/>
+  <!-- Metadata Row 1 -->
+  <text x="550" y="83" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="7.5" letter-spacing="1.2" fill="#6E7781">DWG NO</text>
+  <text x="550" y="101" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" fill="#1B1F24">AK-MECH-01</text>
 
-  <!-- Title block -->
-  <rect x="496" y="56" width="300" height="140" fill="#F6F8FA" stroke="#24292F" stroke-width="1"/>
-  <g stroke="#24292F" stroke-width="1">
-    <line x1="496" y1="96" x2="796" y2="96"/>
-    <line x1="496" y1="126" x2="796" y2="126"/>
-    <line x1="496" y1="156" x2="796" y2="156"/>
-    <line x1="604" y1="96" x2="604" y2="156"/>
-    <line x1="712" y1="96" x2="712" y2="156"/>
-  </g>
+  <text x="660" y="83" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="7.5" letter-spacing="1.2" fill="#6E7781">REV</text>
+  <text x="660" y="101" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" fill="#1B1F24">2026.12</text>
 
-  <!-- Name row -->
-  <text x="503" y="68" font-size="7" letter-spacing="1.5" fill="#57606A">TITLE</text>
-  <text x="503" y="88" font-size="19" font-weight="bold" letter-spacing="0.5" fill="#24292F">AJEET KRISHNASAMY</text>
+  <text x="766" y="83" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="7.5" letter-spacing="1.2" fill="#6E7781">SCALE</text>
+  <text x="766" y="101" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" fill="#1B1F24">1:1</text>
 
-  <!-- Field cells: row 1 -->
-  <text x="503" y="107" font-size="7" letter-spacing="1" fill="#57606A">DWG NO</text>
-  <text x="503" y="121" font-size="10" fill="#24292F">PORTFOLIO-001</text>
+  <!-- Metadata Row 2 -->
+  <text x="550" y="127" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="7.5" letter-spacing="1.2" fill="#6E7781">UNIT</text>
+  <text x="550" y="145" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" fill="#1B1F24">SI / MM</text>
 
-  <text x="611" y="107" font-size="7" letter-spacing="1" fill="#57606A">REV</text>
-  <text x="611" y="121" font-size="10" fill="#24292F">2026.11</text>
+  <text x="660" y="127" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="7.5" letter-spacing="1.2" fill="#6E7781">DRAWN BY</text>
+  <text x="660" y="145" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" fill="#1B1F24">A. KRISH</text>
 
-  <text x="719" y="107" font-size="7" letter-spacing="1" fill="#57606A">SCALE</text>
-  <text x="719" y="121" font-size="10" fill="#24292F">1:1</text>
+  <text x="766" y="127" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="7.5" letter-spacing="1.2" fill="#6E7781">STATUS</text>
+  <circle cx="770" cy="141.5" r="3" fill="#E84E1B"/>
+  <text x="778" y="145" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" fill="#1B1F24">ACTIVE</text>
 
-  <!-- Field cells: row 2 -->
-  <text x="503" y="137" font-size="7" letter-spacing="1" fill="#57606A">SHEET</text>
-  <text x="503" y="151" font-size="10" fill="#24292F">1 OF 1</text>
-
-  <text x="611" y="137" font-size="7" letter-spacing="1" fill="#57606A">DRAWN BY</text>
-  <text x="611" y="151" font-size="10" fill="#24292F">A. KRISHNASAMY</text>
-
-  <text x="719" y="137" font-size="7" letter-spacing="1" fill="#57606A">DATE</text>
-  <text x="719" y="151" font-size="10" fill="#24292F">2026</text>
-
-  <!-- Bottom strip -->
-  <text x="503" y="172" font-size="8" letter-spacing="1.5" fill="#57606A">MECHANICAL ENGINEERING</text>
-  <text x="503" y="189" font-size="9.5" letter-spacing="0.5" fill="#24292F">CFD &#183; FEA &#183; FLIGHT DYNAMICS &#183; GNC</text>
+  <!-- Bottom Discipline Strip -->
+  <text x="550" y="179" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" letter-spacing="1.5" fill="#6E7781">MECHANICAL ENGINEERING</text>
+  <text x="550" y="203" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" letter-spacing="0.6" fill="#424A53">CFD &#183; FEA &#183; FLIGHT DYNAMICS &#183; GNC</text>
 </svg>

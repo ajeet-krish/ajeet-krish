@@ -1,8 +1,11 @@
-"""Generate self-contained SVG figures for the GitHub profile README.
+"""Generate live Braun / Swiss Industrial Instrument telemetry SVG charts.
 
 Fetches contribution and language data from the GitHub GraphQL API and
-renders four SVG files (two figures, each in dark and light theme) into
-the output directory.
+renders six SVG files (three figures, each in dark and light theme) into
+the output directory:
+  - fig-01-polar-dial.svg / fig-01-polar-dial-dark.svg
+  - fig-02-oscilloscope.svg / fig-02-oscilloscope-dark.svg
+  - fig-03-vernier-languages.svg / fig-03-vernier-languages-dark.svg
 
 Environment variables:
     GITHUB_TOKEN  GitHub API token (preferred).
@@ -11,12 +14,13 @@ Environment variables:
     GH_USER       GitHub login to fetch. Default: "ajeet-krish".
 
 Usage:
-    GITHUB_TOKEN=ghp_... python assets/src/build.py
-    OUT_DIR=/tmp/out python assets/src/build.py
+    GITHUB_TOKEN=ghp_... python3 assets/src/build.py
+    OUT_DIR=/tmp/preview python3 assets/src/build.py --sample
 """
 
 from __future__ import annotations
 
+import argparse
 import datetime
 import json
 import math
@@ -27,56 +31,36 @@ import urllib.request
 from typing import Any
 
 GRAPHQL_URL = "https://api.github.com/graphql"
-
 DEFAULT_GH_USER = "ajeet-krish"
 DEFAULT_OUT_DIR = "dist"
 
-FONT_FAMILY = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-ACCENT_COLOR = "#0A66C2"
-SEGMENT_GAP_DEG = 1.5
+FONT_SANS = "ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif"
+FONT_MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
 
-THEMES: dict[str, dict[str, str]] = {
+THEMES: dict[str, dict[str, Any]] = {
     "dark": {
         "bg": "#0D1117",
-        "panel": "#161B22",
-        "ink": "#C9D1D9",
-        "rule": "#21262D",
-        "muted": "#8B949E",
+        "panel": "#14181F",
+        "rule": "#242B35",
+        "frame": "#3D4654",
+        "ink": "#E6EDF3",
+        "secondary": "#9DA7B3",
+        "muted": "#636E7B",
+        "accent": "#FF5A1F",
+        "series": ["#FF5A1F", "#E09F3E", "#4F8CC9", "#3FA38C", "#8B949E", "#6E7781"],
     },
     "light": {
         "bg": "#FFFFFF",
-        "panel": "#F6F8FA",
-        "ink": "#24292F",
-        "rule": "#D0D7DE",
+        "panel": "#F5F6F8",
+        "rule": "#D8DEE4",
+        "frame": "#57606A",
+        "ink": "#1B1F24",
+        "secondary": "#424A53",
         "muted": "#6E7781",
+        "accent": "#E84E1B",
+        "series": ["#E84E1B", "#C87D1A", "#2563EB", "#0F766E", "#64748B", "#94A3B8"],
     },
 }
-
-LEVEL_TO_QUARTILE: dict[str, int] = {
-    "NONE": 0,
-    "FIRST_QUARTILE": 1,
-    "SECOND_QUARTILE": 2,
-    "THIRD_QUARTILE": 3,
-    "FOURTH_QUARTILE": 4,
-}
-
-GRID_OPACITY: dict[int, float] = {
-    0: 0.08,
-    1: 0.30,
-    2: 0.50,
-    3: 0.72,
-    4: 0.95,
-}
-
-CAPTION_FIG_01 = "FIG. 01 \u00b7 COMMIT DISCRETIZATION, 52 WEEK DOMAIN \u00b7 SOURCE: GITHUB API"
-CAPTION_FIG_02 = "FIG. 02 \u00b7 LANGUAGE DISTRIBUTION, BYTES OF CODE \u00b7 SOURCE: GITHUB API"
-
-WEEKDAY_LABELS: dict[int, str] = {1: "MON", 3: "WED", 5: "FRI"}
-
-
-class BuildError(Exception):
-    """Raised when the API response is missing required data."""
-
 
 GRAPHQL_QUERY = """
 query ProfileFigures($login: String!) {
@@ -87,7 +71,6 @@ query ProfileFigures($login: String!) {
           contributionDays {
             date
             contributionCount
-            contributionLevel
           }
         }
       }
@@ -99,7 +82,6 @@ query ProfileFigures($login: String!) {
             size
             node {
               name
-              color
             }
           }
         }
@@ -110,431 +92,483 @@ query ProfileFigures($login: String!) {
 """
 
 
+class BuildError(Exception):
+    """Raised when the API response is missing required data."""
+
+
 def read_env(name: str, default: str) -> str:
-    """Read an environment variable, falling back to a default."""
     value = os.environ.get(name, "")
     return value if value.strip() else default
 
 
-def escape_xml(text: str) -> str:
-    """Escape a string for use in XML text or attribute values."""
+def esc(text: str) -> str:
     return (
         text.replace("&", "&amp;")
         .replace("<", "&lt;")
         .replace(">", "&gt;")
         .replace('"', "&quot;")
-        .replace("'", "&apos;")
     )
 
 
-def fetch_graphql(token: str, gh_user: str) -> dict[str, Any]:
-    """Run a single GraphQL query and return the decoded JSON payload."""
-    payload = json.dumps({"query": GRAPHQL_QUERY, "variables": {"login": gh_user}}).encode("utf-8")
-    request = urllib.request.Request(  # noqa: S310 (GitHub API endpoint is fixed)
+def fetch_graphql(token: str, login: str) -> dict[str, Any]:
+    payload = json.dumps({"query": GRAPHQL_QUERY, "variables": {"login": login}}).encode("utf-8")
+    req = urllib.request.Request(
         GRAPHQL_URL,
         data=payload,
-        method="POST",
         headers={
-            "Authorization": f"bearer {token}",
+            "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
-            "User-Agent": "profile-figure-build",
-            "Accept": "application/json",
+            "User-Agent": "ajeet-krish-telemetry-builder",
         },
+        method="POST",
     )
     try:
-        with urllib.request.urlopen(request, timeout=60) as response:
-            body = response.read().decode("utf-8")
-    except urllib.error.HTTPError as error:
-        detail = error.read().decode("utf-8", "replace")
-        raise BuildError(f"GraphQL HTTP {error.code}: {detail}") from error
-    except urllib.error.URLError as error:
-        raise BuildError(f"GraphQL request failed: {error.reason}") from error
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            raw = resp.read().decode("utf-8")
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="replace")
+        raise BuildError(f"GitHub API HTTP {exc.code}: {body}") from exc
+    except urllib.error.URLError as exc:
+        raise BuildError(f"GitHub API network error: {exc.reason}") from exc
 
-    decoded: Any = json.loads(body)
-    if not isinstance(decoded, dict):
-        raise BuildError("GraphQL response is not a JSON object")
-
-    errors = decoded.get("errors")
-    if errors:
-        raise BuildError(f"GraphQL errors: {json.dumps(errors)}")
-
-    data = decoded.get("data")
-    if not isinstance(data, dict):
-        raise BuildError("GraphQL response has no data object")
-    return data
+    parsed = json.loads(raw)
+    if parsed.get("errors"):
+        raise BuildError(f"GitHub GraphQL errors: {parsed['errors']}")
+    return parsed
 
 
-def require_mapping(value: Any, path: str) -> dict[str, Any]:
-    """Return value as a dict or fail loudly with the path that is missing."""
-    if not isinstance(value, dict):
-        raise BuildError(f"missing object at {path}")
-    return value
+def extract_weekly_totals(data: dict[str, Any]) -> tuple[list[int], list[str]]:
+    """Return last 52 weekly commit totals and their starting ISO date."""
+    user = (data.get("data") or {}).get("user")
+    if not user:
+        raise BuildError("GitHub user not found in GraphQL response")
+    weeks = user["contributionsCollection"]["contributionCalendar"]["weeks"]
+    if not weeks:
+        raise BuildError("No contribution weeks returned")
+
+    trimmed = weeks[-52:]
+    totals: list[int] = []
+    dates: list[str] = []
+    for week in trimmed:
+        days = week.get("contributionDays") or []
+        totals.append(sum(int(d.get("contributionCount", 0)) for d in days))
+        dates.append(str(days[0].get("date", "")) if days else "")
+    return totals, dates
 
 
-def require_list(value: Any, path: str) -> list[Any]:
-    """Return value as a list or fail loudly with the path that is missing."""
-    if not isinstance(value, list):
-        raise BuildError(f"missing array at {path}")
-    return value
-
-
-def extract_contribution_weeks(data: dict[str, Any]) -> list[list[tuple[str, int]]]:
-    """Flatten the contribution calendar into weeks of (date, quartile) pairs.
-
-    The API returns weeks column-major; the first and last week may hold
-    fewer than seven days, so the week structure is preserved.
-    """
-    user = require_mapping(data.get("user"), "data.user")
-    calendar = require_mapping(
-        user.get("contributionsCollection"), "data.user.contributionsCollection"
-    ).get("contributionCalendar")
-    weeks = require_list(
-        require_mapping(calendar, "data.user.contributionsCollection.contributionCalendar").get(
-            "weeks"
-        ),
-        "data.user.contributionsCollection.contributionCalendar.weeks",
-    )
-
-    weeks_out: list[list[tuple[str, int]]] = []
-    for week_index, week in enumerate(weeks):
-        week_map = require_mapping(week, f"weeks[{week_index}]")
-        days = require_list(
-            week_map.get("contributionDays"), f"weeks[{week_index}].contributionDays"
-        )
-        week_days: list[tuple[str, int]] = []
-        for day_index, day in enumerate(days):
-            day_map = require_mapping(day, f"weeks[{week_index}].contributionDays[{day_index}]")
-            date = day_map.get("date")
-            if not isinstance(date, str) or not date:
-                raise BuildError(f"weeks[{week_index}].contributionDays[{day_index}].date missing")
-            if "contributionCount" not in day_map:
-                raise BuildError(
-                    f"weeks[{week_index}].contributionDays[{day_index}].contributionCount missing"
-                )
-            level_name = day_map.get("contributionLevel")
-            if level_name not in LEVEL_TO_QUARTILE:
-                raise BuildError(
-                    f"weeks[{week_index}].contributionDays[{day_index}].contributionLevel "
-                    f"invalid: {level_name!r}"
-                )
-            week_days.append((date, LEVEL_TO_QUARTILE[level_name]))
-        if not week_days:
-            raise BuildError(f"weeks[{week_index}] has no contribution days")
-        weeks_out.append(week_days)
-
-    if not weeks_out:
-        raise BuildError("contribution calendar has no weeks")
-    return weeks_out
-
-
-def extract_language_totals(
-    data: dict[str, Any],
-) -> tuple[dict[str, int], dict[str, str]]:
-    """Aggregate language byte totals and colors across owned repositories."""
-    user = require_mapping(data.get("user"), "data.user")
-    repositories = require_mapping(user.get("repositories"), "data.user.repositories")
-    nodes = require_list(repositories.get("nodes"), "data.user.repositories.nodes")
-
+def extract_languages(data: dict[str, Any], top_n: int = 5) -> list[tuple[str, int]]:
+    """Aggregate owned non-fork repository language bytes into top_n + Other."""
+    user = (data.get("data") or {}).get("user") or {}
+    nodes = (user.get("repositories") or {}).get("nodes") or []
     totals: dict[str, int] = {}
-    colors: dict[str, str] = {}
-    for node_index, node in enumerate(nodes):
-        if node is None:
+    for repo in nodes:
+        if not repo:
             continue
-        node_map = require_mapping(node, f"repositories.nodes[{node_index}]")
-        languages = require_mapping(
-            node_map.get("languages"), f"repositories.nodes[{node_index}].languages"
-        )
-        edges = require_list(
-            languages.get("edges"), f"repositories.nodes[{node_index}].languages.edges"
-        )
-        for edge_index, edge in enumerate(edges):
-            edge_path = f"repositories.nodes[{node_index}].languages.edges[{edge_index}]"
-            edge_map = require_mapping(edge, edge_path)
-            size = edge_map.get("size")
-            if not isinstance(size, int) or size < 0:
-                raise BuildError(f"{edge_path}.size invalid: {size!r}")
-            language = require_mapping(edge_map.get("node"), f"{edge_path}.node")
-            name = language.get("name")
-            if not isinstance(name, str) or not name:
-                raise BuildError(f"{edge_path}.node.name missing")
-            color = language.get("color")
-            totals[name] = totals.get(name, 0) + size
-            if isinstance(color, str) and color:
-                colors.setdefault(name, color)
+        edges = ((repo.get("languages") or {}).get("edges")) or []
+        for edge in edges:
+            size = int(edge.get("size", 0))
+            name = ((edge.get("node") or {}).get("name")) or ""
+            if size > 0 and name:
+                totals[name] = totals.get(name, 0) + size
 
-    for name, color in colors.items():
-        if name not in totals:
-            raise BuildError(f"language color without byte total: {name}")
     if not totals:
-        raise BuildError("no language data found")
-    return totals, colors
+        raise BuildError("No repository language data returned")
 
-
-def aggregate_languages(totals: dict[str, int]) -> list[tuple[str, int]]:
-    """Sort languages by bytes, keep the top six, and fold the rest into OTHER."""
     ordered = sorted(totals.items(), key=lambda item: (-item[1], item[0]))
-    top = ordered[:6]
-    remainder = ordered[6:]
-    segments = list(top)
-    if remainder:
-        segments.append(("OTHER", sum(size for _, size in remainder)))
-    return segments
+    if len(ordered) <= top_n:
+        return ordered
+    head = ordered[:top_n]
+    other_bytes = sum(size for _, size in ordered[top_n:])
+    if other_bytes > 0:
+        head.append(("Other", other_bytes))
+    return head
 
 
-def text_element(
-    x: float, y: float, text: str, size: int, fill: str, anchor: str = "start"
-) -> str:
-    """Render a monospace text element."""
-    return (
-        f'<text x="{x:g}" y="{y:g}" font-family="{FONT_FAMILY}" font-size="{size}" '
-        f'fill="{fill}" text-anchor="{anchor}">{escape_xml(text)}</text>'
-    )
+def format_bytes(num_bytes: int) -> str:
+    if num_bytes >= 1_000_000:
+        return f"{num_bytes / 1_000_000:.2f} MB"
+    if num_bytes >= 1_000:
+        return f"{num_bytes / 1_000:.1f} KB"
+    return f"{num_bytes} B"
 
 
-def render_contribution_grid(
-    weeks: list[list[tuple[str, int]]], theme: dict[str, str]
-) -> str:
-    """Render FIG. 01: the contribution calendar as a plotted grid.
-
-    Each week is one column of seven rows (Sunday to Saturday); partial
-    edge weeks simply leave the unused cells as bare graph paper.
-    """
-    width = 800
-    height = 192
-    grid_left = 58.0
-    grid_top = 58.0
-    cell_size = 13.0
-    cell_gap = 1.5
-    grid_right = grid_left + 53 * cell_size
-    grid_bottom = grid_top + 7 * cell_size
-    ink = theme["ink"]
-    rule = theme["rule"]
-    muted = theme["muted"]
-    panel = theme["panel"]
+def render_polar_dial(weekly: list[int], week_dates: list[str], theme: dict[str, Any]) -> str:
+    """FIG. 01: 52-week radial telemetry rose with CSS sweep hand."""
+    w, h = 420, 340
+    cx, cy = 210.0, 174.0
+    r_inner = 42.0
+    r_outer = 112.0
+    peak = max(weekly) if max(weekly) > 0 else 1
+    total = sum(weekly)
 
     parts: list[str] = [
         '<?xml version="1.0" encoding="UTF-8"?>',
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-        f'viewBox="0 0 {width} {height}" font-family="{FONT_FAMILY}">',
-        f'<rect width="{width}" height="{height}" fill="{theme["bg"]}"/>',
-        f'<rect x="16" y="14" width="{width - 32}" height="{height - 28}" '
-        f'fill="{panel}" stroke="{rule}" stroke-width="1"/>',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Polar Activity Dial, 52 week radial commit telemetry">',
+        "  <style>",
+        "    @keyframes sweep {",
+        "      from { transform: rotate(0deg); }",
+        "      to { transform: rotate(360deg); }",
+        "    }",
+        "    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }",
+        "  </style>",
+        f'  <rect width="{w}" height="{h}" fill="{theme["bg"]}"/>',
+        f'  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" fill="{theme["panel"]}" stroke="{theme["frame"]}" stroke-width="1.25"/>',
+        f'  <line x1="1" y1="34" x2="{w - 1}" y2="34" stroke="{theme["rule"]}" stroke-width="1"/>',
+        f'  <text x="14" y="21" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" letter-spacing="1.1" fill="{theme["ink"]}">FIG. 01 // POLAR ACTIVITY DIAL</text>',
+        f'  <text x="{w - 14}" y="21" font-family="{FONT_MONO}" font-size="8.5" letter-spacing="1.0" fill="{theme["muted"]}" text-anchor="end">52W RADIAL</text>',
     ]
 
-    # Subtle graph paper grid.
-    grid_lines: list[str] = []
-    for step in range(54):
-        x = grid_left + step * cell_size
-        grid_lines.append(
-            f'<line x1="{x:g}" y1="{grid_top:g}" x2="{x:g}" y2="{grid_bottom:g}" '
-            f'stroke="{rule}" stroke-width="0.4"/>'
+    # Concentric reference rings (25%, 50%, 75%, 100%)
+    for frac in (0.25, 0.50, 0.75, 1.0):
+        rr = r_inner + frac * (r_outer - r_inner)
+        dash = ' stroke-dasharray="3 3"' if frac < 1.0 else ""
+        parts.append(
+            f'  <circle cx="{cx:g}" cy="{cy:g}" r="{rr:.2f}" fill="none" stroke="{theme["rule"]}" stroke-width="0.9"{dash}/>'
         )
-    for step in range(8):
-        y = grid_top + step * cell_size
-        grid_lines.append(
-            f'<line x1="{grid_left:g}" y1="{y:g}" x2="{grid_right:g}" y2="{y:g}" '
-            f'stroke="{rule}" stroke-width="0.4"/>'
+
+    # 12 month bezel ticks around outer perimeter
+    month_names = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
+    start_month = 0
+    if week_dates and week_dates[0]:
+        try:
+            start_month = datetime.date.fromisoformat(week_dates[0]).month - 1
+        except ValueError:
+            start_month = 0
+
+    for m_idx in range(12):
+        angle_deg = -90.0 + m_idx * 30.0
+        rad = math.radians(angle_deg)
+        x1 = cx + (r_outer + 3) * math.cos(rad)
+        y1 = cy + (r_outer + 3) * math.sin(rad)
+        x2 = cx + (r_outer + 8) * math.cos(rad)
+        y2 = cy + (r_outer + 8) * math.sin(rad)
+        tx = cx + (r_outer + 18) * math.cos(rad)
+        ty = cy + (r_outer + 18) * math.sin(rad) + 3.0
+        label = month_names[(start_month + m_idx) % 12]
+        parts.append(
+            f'  <line x1="{x1:.2f}" y1="{y1:.2f}" x2="{x2:.2f}" y2="{y2:.2f}" stroke="{theme["muted"]}" stroke-width="1"/>'
         )
-    parts.append(f'<g opacity="0.6">{"".join(grid_lines)}</g>')
+        parts.append(
+            f'  <text x="{tx:.2f}" y="{ty:.2f}" font-family="{FONT_MONO}" font-size="7.5" fill="{theme["muted"]}" text-anchor="middle">{label}</text>'
+        )
 
-    # Month labels above the grid, at the column holding each month's first day.
-    seen_months: set[str] = set()
-    for column, week in enumerate(weeks[:53]):
-        for date_text, _level in week:
-            month = date_text[5:7]
-            if month not in seen_months:
-                seen_months.add(month)
-                x = grid_left + column * cell_size + cell_size / 2.0
-                parts.append(text_element(x, grid_top - 10, f"M{month}", 8, muted, "middle"))
+    # 52 radial spokes
+    n_weeks = len(weekly)
+    high_threshold = peak * 0.55
+    for idx, count in enumerate(weekly):
+        angle_deg = -90.0 + (360.0 * idx / n_weeks)
+        rad = math.radians(angle_deg)
+        norm = count / peak if peak > 0 else 0.0
+        spoke_len = r_inner + max(3.0 if count > 0 else 0.0, norm * (r_outer - r_inner))
+        x1 = cx + r_inner * math.cos(rad)
+        y1 = cy + r_inner * math.sin(rad)
+        x2 = cx + spoke_len * math.cos(rad)
+        y2 = cy + spoke_len * math.sin(rad)
+        if count == 0:
+            stroke = theme["rule"]
+            sw = "1.4"
+        elif count >= high_threshold:
+            stroke = theme["accent"]
+            sw = "2.6"
+        else:
+            stroke = theme["secondary"]
+            sw = "2.0"
+        parts.append(
+            f'  <line x1="{x1:.2f}" y1="{y1:.2f}" x2="{x2:.2f}" y2="{y2:.2f}" stroke="{stroke}" stroke-width="{sw}" stroke-linecap="butt"/>'
+        )
 
-    # Weekday labels along the left (rows are Sunday to Saturday).
-    for weekday, label in WEEKDAY_LABELS.items():
-        y = grid_top + weekday * cell_size + cell_size / 2.0 + 3.0
-        parts.append(text_element(grid_left - 8, y, label, 8, muted, "end"))
-
-    # Contribution squares with graduated ink opacity.
-    for column, week in enumerate(weeks[:53]):
-        for date_text, level in week:
-            try:
-                parsed = datetime.date.fromisoformat(date_text)
-            except ValueError as error:
-                raise BuildError(f"invalid contribution date: {date_text!r}") from error
-            row_index = (parsed.weekday() + 1) % 7
-            x = grid_left + column * cell_size
-            y = grid_top + row_index * cell_size
-            opacity = GRID_OPACITY[level]
-            parts.append(
-                f'<rect x="{x:g}" y="{y:g}" width="{cell_size - cell_gap:g}" '
-                f'height="{cell_size - cell_gap:g}" fill="{ink}" fill-opacity="{opacity:g}" '
-                f'stroke="{rule}" stroke-width="0.3"/>'
-            )
-
-    # Thin rule frame and engineering caption.
+    # Animated sweep hand
     parts.append(
-        f'<rect x="{grid_left:g}" y="{grid_top:g}" '
-        f'width="{grid_right - grid_left:g}" height="{grid_bottom - grid_top:g}" '
-        f'fill="none" stroke="{ink}" stroke-width="1"/>'
+        f'  <g style="transform-origin: {cx:g}px {cy:g}px; animation: sweep 18s linear infinite;">'
     )
-    parts.append(text_element(grid_left, height - 18, CAPTION_FIG_01, 9, muted))
+    parts.append(
+        f'    <line x1="{cx:g}" y1="{cy - r_inner:g}" x2="{cx:g}" y2="{cy - r_outer - 1:g}" stroke="{theme["accent"]}" stroke-width="1.2" opacity="0.85"/>'
+    )
+    parts.append(
+        f'    <circle cx="{cx:g}" cy="{cy - r_outer - 1:g}" r="2.5" fill="{theme["accent"]}"/>'
+    )
+    parts.append("  </g>")
+
+    # Inner hub & digital readout
+    parts.append(
+        f'  <circle cx="{cx:g}" cy="{cy:g}" r="{r_inner:g}" fill="{theme["bg"]}" stroke="{theme["frame"]}" stroke-width="1"/>'
+    )
+    parts.append(
+        f'  <text x="{cx:g}" y="{cy + 3:g}" font-family="{FONT_MONO}" font-size="18" font-weight="700" fill="{theme["ink"]}" text-anchor="middle">{total}</text>'
+    )
+    parts.append(
+        f'  <text x="{cx:g}" y="{cy + 16:g}" font-family="{FONT_MONO}" font-size="7.5" letter-spacing="1.2" fill="{theme["muted"]}" text-anchor="middle">COMMITS</text>'
+    )
+
+    # Footer
+    parts.append(
+        f'  <line x1="1" y1="{h - 26}" x2="{w - 1}" y2="{h - 26}" stroke="{theme["rule"]}" stroke-width="1"/>'
+    )
+    parts.append(
+        f'  <text x="14" y="{h - 9}" font-family="{FONT_MONO}" font-size="8" letter-spacing="0.8" fill="{theme["muted"]}">SOURCE: GITHUB API &#183; PEAK WK: {peak}</text>'
+    )
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
 
 
-def polar_point(cx: float, cy: float, radius: float, angle_deg: float) -> tuple[float, float]:
-    """Convert a center, radius, and angle to a cartesian point."""
-    angle_rad = math.radians(angle_deg)
-    return cx + radius * math.cos(angle_rad), cy + radius * math.sin(angle_rad)
+def render_oscilloscope(weekly: list[int], theme: dict[str, Any]) -> str:
+    """FIG. 02: Wind-Tunnel Oscilloscope mapping weekly commit velocity."""
+    w, h = 420, 340
+    gx, gy = 40.0, 56.0
+    gw, gh = 362.0, 200.0
+    peak = max(weekly) if max(weekly) > 0 else 1
+    total = sum(weekly)
+    avg = total / len(weekly) if weekly else 0.0
+    active_wks = sum(1 for v in weekly if v > 0)
 
+    parts: list[str] = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Velocity Oscilloscope, 52 week commit waveform">',
+        "  <style>",
+        "    @keyframes scan {",
+        "      0%, 100% { transform: translateX(0px); }",
+        f"      50% {{ transform: translateX({gw - 2:g}px); }}",
+        "    }",
+        "    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }",
+        "  </style>",
+        f'  <rect width="{w}" height="{h}" fill="{theme["bg"]}"/>',
+        f'  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" fill="{theme["panel"]}" stroke="{theme["frame"]}" stroke-width="1.25"/>',
+        f'  <line x1="1" y1="34" x2="{w - 1}" y2="34" stroke="{theme["rule"]}" stroke-width="1"/>',
+        f'  <text x="14" y="21" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" letter-spacing="1.1" fill="{theme["ink"]}">FIG. 02 // VELOCITY OSCILLOSCOPE</text>',
+        f'  <text x="{w - 14}" y="21" font-family="{FONT_MONO}" font-size="8.5" letter-spacing="1.0" fill="{theme["muted"]}" text-anchor="end">COMMITS / WK</text>',
+        f'  <rect x="{gx:g}" y="{gy:g}" width="{gw:g}" height="{gh:g}" fill="{theme["bg"]}" stroke="{theme["rule"]}" stroke-width="1"/>',
+    ]
 
-def arc_path(
-    cx: float,
-    cy: float,
-    outer_radius: float,
-    inner_radius: float,
-    start_deg: float,
-    end_deg: float,
-) -> str:
-    """Build a closed donut segment path from start and end angles."""
-    large_arc = 1 if (end_deg - start_deg) % 360.0 > 180.0 else 0
-    x1, y1 = polar_point(cx, cy, outer_radius, start_deg)
-    x2, y2 = polar_point(cx, cy, outer_radius, end_deg)
-    x3, y3 = polar_point(cx, cy, inner_radius, end_deg)
-    x4, y4 = polar_point(cx, cy, inner_radius, start_deg)
-    return (
-        f"M {x1:.3f} {y1:.3f} "
-        f"A {outer_radius:g} {outer_radius:g} 0 {large_arc} 1 {x2:.3f} {y2:.3f} "
-        f"L {x3:.3f} {y3:.3f} "
-        f"A {inner_radius:g} {inner_radius:g} 0 {large_arc} 0 {x4:.3f} {y4:.3f} Z"
+    # Horizontal graticule lines & Y labels
+    for i in range(5):
+        frac = i / 4.0
+        yy = gy + gh - frac * gh
+        val = int(round(frac * peak))
+        if 0 < i < 4:
+            parts.append(
+                f'  <line x1="{gx:g}" y1="{yy:.2f}" x2="{gx + gw:g}" y2="{yy:.2f}" stroke="{theme["rule"]}" stroke-width="0.75" stroke-dasharray="2 3"/>'
+            )
+        parts.append(
+            f'  <text x="{gx - 6:g}" y="{yy + 3:.2f}" font-family="{FONT_MONO}" font-size="8" fill="{theme["muted"]}" text-anchor="end">{val}</text>'
+        )
+
+    # Vertical quarter markers
+    for q_idx in range(1, 4):
+        qx = gx + (gw * q_idx / 4.0)
+        parts.append(
+            f'  <line x1="{qx:.2f}" y1="{gy:g}" x2="{qx:.2f}" y2="{gy + gh:g}" stroke="{theme["rule"]}" stroke-width="0.75" stroke-dasharray="2 3"/>'
+        )
+    for q_idx, label in enumerate(("Q1", "Q2", "Q3", "Q4")):
+        lx = gx + gw * (q_idx + 0.5) / 4.0
+        parts.append(
+            f'  <text x="{lx:.2f}" y="{gy + gh + 14:g}" font-family="{FONT_MONO}" font-size="8" fill="{theme["muted"]}" text-anchor="middle">{label}</text>'
+        )
+
+    # Waveform coordinates
+    n = len(weekly)
+    pts: list[tuple[float, float]] = []
+    peak_idx = 0
+    for idx, val in enumerate(weekly):
+        x = gx + (gw * idx / max(1, n - 1))
+        y = gy + gh - (val / peak) * (gh - 12.0)
+        pts.append((x, y))
+        if val == peak:
+            peak_idx = idx
+
+    # Peak hold dashed line
+    peak_y = pts[peak_idx][1]
+    parts.append(
+        f'  <line x1="{gx:g}" y1="{peak_y:.2f}" x2="{gx + gw:g}" y2="{peak_y:.2f}" stroke="{theme["accent"]}" stroke-width="0.85" stroke-dasharray="5 4" opacity="0.75"/>'
     )
 
+    # Area fill + waveform line
+    area_pts = " ".join(f"{x:.2f},{y:.2f}" for x, y in pts)
+    area_poly = f"{gx:.2f},{gy + gh:.2f} {area_pts} {gx + gw:.2f},{gy + gh:.2f}"
+    parts.append(
+        f'  <polygon points="{area_poly}" fill="{theme["accent"]}" fill-opacity="0.12"/>'
+    )
+    parts.append(
+        f'  <polyline points="{area_pts}" fill="none" stroke="{theme["ink"]}" stroke-width="1.6" stroke-linejoin="round"/>'
+    )
 
-def render_language_donut(
-    segments: list[tuple[str, int]],
-    language_colors: dict[str, str],
-    theme: dict[str, str],
-) -> str:
-    """Render FIG. 02: a donut chart of language byte share with a legend."""
-    width = 480
-    height = 260
-    cx = 118.0
-    cy = 134.0
-    outer_radius = 82.0
-    inner_radius = 50.0
-    ink = theme["ink"]
-    rule = theme["rule"]
-    muted = theme["muted"]
-    panel = theme["panel"]
+    # Animated scan beam
+    parts.append(
+        f'  <line x1="{gx + 1:g}" y1="{gy + 1:g}" x2="{gx + 1:g}" y2="{gy + gh - 1:g}" '
+        f'stroke="{theme["accent"]}" stroke-width="1" opacity="0.45" style="animation: scan 6s ease-in-out infinite;"/>'
+    )
 
+    # Peak marker dot
+    px, py = pts[peak_idx]
+    parts.append(f'  <circle cx="{px:.2f}" cy="{py:.2f}" r="3.5" fill="{theme["accent"]}"/>')
+    anchor = "end" if px > gx + gw * 0.75 else "start"
+    dx = -7 if anchor == "end" else 7
+    parts.append(
+        f'  <text x="{px + dx:.2f}" y="{py - 5:.2f}" font-family="{FONT_MONO}" font-size="8" font-weight="700" fill="{theme["accent"]}" text-anchor="{anchor}">PK {peak}</text>'
+    )
+
+    # Bottom 4-cell KPI strip
+    strip_y = h - 52
+    parts.append(
+        f'  <line x1="1" y1="{strip_y}" x2="{w - 1}" y2="{strip_y}" stroke="{theme["rule"]}" stroke-width="1"/>'
+    )
+    kpis = [
+        ("TOTAL", f"{total}"),
+        ("AVG / WK", f"{avg:.1f}"),
+        ("PEAK WK", f"{peak}"),
+        ("ACTIVE WKS", f"{active_wks}/52"),
+    ]
+    cell_w = w / 4.0
+    for idx, (label, val) in enumerate(kpis):
+        cx_cell = idx * cell_w + 14
+        if idx > 0:
+            parts.append(
+                f'  <line x1="{idx * cell_w:.2f}" y1="{strip_y}" x2="{idx * cell_w:.2f}" y2="{h - 1}" stroke="{theme["rule"]}" stroke-width="1"/>'
+            )
+        parts.append(
+            f'  <text x="{cx_cell:.2f}" y="{strip_y + 18}" font-family="{FONT_MONO}" font-size="7.5" letter-spacing="0.9" fill="{theme["muted"]}">{label}</text>'
+        )
+        parts.append(
+            f'  <text x="{cx_cell:.2f}" y="{strip_y + 38}" font-family="{FONT_MONO}" font-size="13" font-weight="700" fill="{theme["ink"]}">{val}</text>'
+        )
+
+    parts.append("</svg>")
+    return "\n".join(parts) + "\n"
+
+
+def render_vernier_languages(segments: list[tuple[str, int]], theme: dict[str, Any]) -> str:
+    """FIG. 03: Full-width Vernier Language Scale with precision ruler ticks."""
+    w, h = 860, 188
+    bar_x = 20.0
+    bar_w = 820.0
+    bar_y = 66.0
+    bar_h = 22.0
     total = sum(size for _, size in segments)
     if total <= 0:
-        raise BuildError("language byte total must be positive")
+        raise BuildError("Language byte total must be positive")
 
     parts: list[str] = [
         '<?xml version="1.0" encoding="UTF-8"?>',
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-        f'viewBox="0 0 {width} {height}" font-family="{FONT_FAMILY}">',
-        f'<rect width="{width}" height="{height}" fill="{theme["bg"]}"/>',
-        f'<rect x="16" y="14" width="{width - 32}" height="{height - 28}" '
-        f'fill="{panel}" stroke="{rule}" stroke-width="1"/>',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Vernier Language Scale, repository bytes of code">',
+        f'  <rect width="{w}" height="{h}" fill="{theme["bg"]}"/>',
+        f'  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" fill="{theme["panel"]}" stroke="{theme["frame"]}" stroke-width="1.25"/>',
+        f'  <line x1="1" y1="34" x2="{w - 1}" y2="34" stroke="{theme["rule"]}" stroke-width="1"/>',
+        f'  <text x="16" y="21" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" letter-spacing="1.1" fill="{theme["ink"]}">FIG. 03 // VERNIER LANGUAGE SCALE</text>',
+        f'  <text x="{w - 16}" y="21" font-family="{FONT_MONO}" font-size="8.5" letter-spacing="1.0" fill="{theme["muted"]}" text-anchor="end">BYTES OF CODE &#183; {format_bytes(total)}</text>',
     ]
 
-    gap = SEGMENT_GAP_DEG if len(segments) > 1 else 0.0
-    angle = -90.0
-    for name, size in segments:
-        sweep = 360.0 * size / total
-        start = angle + gap / 2.0
-        end = angle + sweep - gap / 2.0
-        color = language_colors.get(name, ACCENT_COLOR)
-        if end - start >= 359.9:
-            # A single full circle cannot be expressed as one arc.
-            parts.append(
-                f'<circle cx="{cx:g}" cy="{cy:g}" r="{outer_radius:g}" '
-                f'fill="{escape_xml(color)}"/>'
-            )
-            parts.append(f'<circle cx="{cx:g}" cy="{cy:g}" r="{inner_radius:g}" fill="{panel}"/>')
-        else:
-            if end <= start:
-                end = start + 0.1
-            parts.append(
-                f'<path d="{arc_path(cx, cy, outer_radius, inner_radius, start, end)}" '
-                f'fill="{escape_xml(color)}" fill-rule="evenodd" '
-                f'stroke="{theme["bg"]}" stroke-width="1"/>'
-            )
-        angle += sweep
-
-    parts.append(text_element(cx, cy - 4, f"{len(segments)}", 22, ink, "middle"))
-    parts.append(text_element(cx, cy + 16, "LANGS", 9, muted, "middle"))
-
-    # Legend list at the right with language name and percent.
-    legend_x = 236.0
-    legend_top = 66.0
-    row_step = 26.0
-    for index, (name, size) in enumerate(segments):
-        color = language_colors.get(name, ACCENT_COLOR)
-        y = legend_top + index * row_step
+    # Precision vernier ruler ticks above the bar (0..100%)
+    ruler_y = bar_y - 4.0
+    parts.append(
+        f'  <line x1="{bar_x:g}" y1="{ruler_y:g}" x2="{bar_x + bar_w:g}" y2="{ruler_y:g}" stroke="{theme["frame"]}" stroke-width="0.9"/>'
+    )
+    for pct in range(0, 101, 5):
+        tx = bar_x + (pct / 100.0) * bar_w
+        is_major = pct % 10 == 0
+        tick_len = 7.0 if is_major else 3.5
         parts.append(
-            f'<rect x="{legend_x:g}" y="{y - 8:g}" width="10" height="10" '
-            f'fill="{escape_xml(color)}" stroke="{rule}" stroke-width="0.5"/>'
+            f'  <line x1="{tx:.2f}" y1="{ruler_y - tick_len:.2f}" x2="{tx:.2f}" y2="{ruler_y:g}" stroke="{theme["muted"]}" stroke-width="0.85"/>'
         )
-        parts.append(text_element(legend_x + 18, y, name, 10, ink))
-        percent = 100.0 * size / total
-        parts.append(text_element(width - 40, y, f"{percent:.1f}%", 10, muted, "end"))
+        if is_major:
+            anchor = "start" if pct == 0 else ("end" if pct == 100 else "middle")
+            parts.append(
+                f'  <text x="{tx:.2f}" y="{ruler_y - 10:.2f}" font-family="{FONT_MONO}" font-size="7.5" fill="{theme["muted"]}" text-anchor="{anchor}">{pct}</text>'
+            )
 
-    parts.append(text_element(24, height - 24, CAPTION_FIG_02, 9, muted))
+    # Segmented horizontal bar
+    palette: list[str] = theme["series"]
+    gap = 2.0
+    cursor = bar_x
+    for idx, (name, size) in enumerate(segments):
+        frac = size / total
+        seg_w = max(2.0, frac * bar_w - (gap if idx < len(segments) - 1 else 0.0))
+        color = palette[idx % len(palette)]
+        parts.append(
+            f'  <rect x="{cursor:.2f}" y="{bar_y:g}" width="{seg_w:.2f}" height="{bar_h:g}" fill="{color}"/>'
+        )
+        cursor += seg_w + gap
+
+    # Multi-column tabular legend below the scale
+    legend_y = 118.0
+    cols = 3
+    col_w = bar_w / cols
+    for idx, (name, size) in enumerate(segments):
+        col = idx % cols
+        row = idx // cols
+        lx = bar_x + col * col_w
+        ly = legend_y + row * 26.0
+        color = palette[idx % len(palette)]
+        pct = 100.0 * size / total
+        parts.append(
+            f'  <rect x="{lx:.2f}" y="{ly - 8:.2f}" width="8" height="8" fill="{color}"/>'
+        )
+        parts.append(
+            f'  <text x="{lx + 14:.2f}" y="{ly:.2f}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{theme["ink"]}">{esc(name)}</text>'
+        )
+        parts.append(
+            f'  <text x="{lx + col_w - 18:.2f}" y="{ly:.2f}" font-family="{FONT_MONO}" font-size="10" fill="{theme["secondary"]}" text-anchor="end">{pct:.1f}% &#183; {format_bytes(size)}</text>'
+        )
+
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
+
+
+def sample_payload() -> tuple[list[int], list[str], list[tuple[str, int]]]:
+    """Deterministic sample dataset for offline preview and verification."""
+    weekly = [
+        12, 18, 9, 24, 31, 15, 8, 22, 40, 28, 19, 34, 46,
+        29, 14, 21, 38, 52, 44, 19, 11, 27, 33, 41, 63, 48,
+        22, 16, 29, 35, 58, 49, 37, 25, 18, 30, 42, 68, 54,
+        39, 26, 31, 45, 51, 36, 20, 28, 44, 59, 47, 32, 41,
+    ]
+    base = datetime.date(2025, 12, 14)
+    dates = [(base + datetime.timedelta(weeks=i)).isoformat() for i in range(52)]
+    langs = [
+        ("C++", 1_420_000),
+        ("Python", 1_180_000),
+        ("Rust", 640_000),
+        ("TypeScript", 420_000),
+        ("Swift", 190_000),
+        ("Other", 95_000),
+    ]
+    return weekly, dates, langs
 
 
 def write_svg(out_dir: str, file_name: str, content: str) -> None:
-    """Write one SVG file into the output directory."""
     path = os.path.join(out_dir, file_name)
     with open(path, "w", encoding="utf-8") as handle:
         handle.write(content)
+    print(f"wrote {path}")
 
 
 def main() -> int:
-    """Fetch GitHub data and write the four themed SVG figures."""
-    token = os.environ.get("GITHUB_TOKEN", "").strip() or os.environ.get("GH_TOKEN", "").strip()
-    if not token:
-        print("error: GITHUB_TOKEN or GH_TOKEN must be set", file=sys.stderr)
-        return 1
+    parser = argparse.ArgumentParser(description="Build GitHub profile telemetry SVGs.")
+    parser.add_argument("--sample", action="store_true", help="Use deterministic sample data instead of GitHub API.")
+    args = parser.parse_args()
 
-    gh_user = read_env("GH_USER", DEFAULT_GH_USER)
     out_dir = read_env("OUT_DIR", DEFAULT_OUT_DIR)
 
-    try:
-        data = fetch_graphql(token, gh_user)
-        weeks = extract_contribution_weeks(data)
-        language_totals, language_colors = extract_language_totals(data)
-    except BuildError as error:
-        print(f"error: {error}", file=sys.stderr)
-        return 1
-    except json.JSONDecodeError as error:
-        print(f"error: invalid JSON from GitHub API: {error}", file=sys.stderr)
-        return 1
-
-    segments = aggregate_languages(language_totals)
+    if args.sample:
+        weekly, week_dates, segments = sample_payload()
+    else:
+        token = os.environ.get("GITHUB_TOKEN", "").strip() or os.environ.get("GH_TOKEN", "").strip()
+        if not token:
+            print("error: GITHUB_TOKEN or GH_TOKEN must be set (or pass --sample)", file=sys.stderr)
+            return 1
+        gh_user = read_env("GH_USER", DEFAULT_GH_USER)
+        try:
+            data = fetch_graphql(token, gh_user)
+            weekly, week_dates = extract_weekly_totals(data)
+            segments = extract_languages(data)
+        except (BuildError, json.JSONDecodeError) as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 1
 
     os.makedirs(out_dir, exist_ok=True)
-
-    figures: list[tuple[str, str]] = [
-        ("fig-01-commit-discretization.svg", "light"),
-        ("fig-01-commit-discretization-dark.svg", "dark"),
-        ("fig-02-language-donut.svg", "light"),
-        ("fig-02-language-donut-dark.svg", "dark"),
-    ]
-    try:
-        for file_name, theme_name in figures:
-            theme = THEMES[theme_name]
-            if file_name.startswith("fig-01"):
-                svg = render_contribution_grid(weeks, theme)
-            else:
-                svg = render_language_donut(segments, language_colors, theme)
-            write_svg(out_dir, file_name, svg)
-            print(f"wrote {os.path.join(out_dir, file_name)}")
-    except BuildError as error:
-        print(f"error: {error}", file=sys.stderr)
-        return 1
+    for theme_name, theme in THEMES.items():
+        suffix = "-dark" if theme_name == "dark" else ""
+        write_svg(out_dir, f"fig-01-polar-dial{suffix}.svg", render_polar_dial(weekly, week_dates, theme))
+        write_svg(out_dir, f"fig-02-oscilloscope{suffix}.svg", render_oscilloscope(weekly, theme))
+        write_svg(out_dir, f"fig-03-vernier-languages{suffix}.svg", render_vernier_languages(segments, theme))
     return 0
 
 

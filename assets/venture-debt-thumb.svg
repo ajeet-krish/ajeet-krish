@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="100" viewBox="0 0 160 100" role="img" aria-label="venture-debt thumbnail">
+  <rect width="160" height="100" fill="#14181F" stroke="#3D4654" stroke-width="1.25"/>
+  <line x1="0" y1="28" x2="160" y2="28" stroke="#242B35" stroke-width="0.8"/>
+  
+  <text x="16" y="20" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" fill="#636E7B" letter-spacing="1">COVENANT SCHEDULE</text>
+  <rect x="24" y="62" width="16" height="22" fill="#3D4654"/><rect x="46" y="52" width="16" height="32" fill="#3D4654"/><rect x="68" y="44" width="16" height="40" fill="#3D4654"/><rect x="90" y="36" width="16" height="48" fill="#3D4654"/><rect x="112" y="28" width="16" height="56" fill="#FF5A1F"/>
+  <line x1="16" y1="46" x2="144" y2="46" stroke="#FF5A1F" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="144" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="7.5" fill="#FF5A1F" text-anchor="end">LIMIT</text>
+
+</svg>
