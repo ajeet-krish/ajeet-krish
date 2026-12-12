@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="188" viewBox="0 0 860 188" role="img" aria-label="Vernier Language Scale, repository bytes of code">
+  <rect width="860" height="188" fill="#FFFFFF"/>
+  <rect x="0.75" y="0.75" width="858.5" height="186.5" fill="#F5F6F8" stroke="#57606A" stroke-width="1.25"/>
+  <line x1="1" y1="34" x2="859" y2="34" stroke="#D8DEE4" stroke-width="1"/>
+  <text x="16" y="21" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="700" letter-spacing="1.1" fill="#1B1F24">FIG. 03 // VERNIER LANGUAGE SCALE</text>
+  <text x="844" y="21" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" letter-spacing="1.0" fill="#6E7781" text-anchor="end">BYTES OF CODE &#183; 23.14 MB</text>
+  <line x1="20" y1="62" x2="840" y2="62" stroke="#57606A" stroke-width="0.9"/>
+  <line x1="20.00" y1="55.00" x2="20.00" y2="62" stroke="#6E7781" stroke-width="0.85"/>
+  <text x="20.00" y="52.00" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="7.5" fill="#6E7781" text-anchor="start">0</text>
+  <line x1="61.00" y1="58.50" x2="61.00" y2="62" stroke="#6E7781" stroke-width="0.85"/>
+  <line x1="102.00" y1="55.00" x2="102.00" y2="62" stroke="#6E7781" stroke-width="0.85"/>
+  <text x="102.00" y="52.00" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="7.5" fill="#6E7781" text-anchor="middle">10</text>
+  <line x1="143.00" y1="58.50" x2="143.00" y2="62" stroke="#6E7781" stroke-width="0.85"/>
+  <line x1="184.00" y1="55.00" x2="184.00" y2="62" stroke="#6E7781" stroke-width="0.85"/>
+  <text x="184.00" y="52.00" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="7.5" fill="#6E7781" text-anchor="middle">20</text>
+  <line x1="225.00" y1="58.50" x2="225.00" y2="62" stroke="#6E7781" stroke-width="0.85"/>
+  <line x1="266.00" y1="55.00" x2="266.00" y2="62" stroke="#6E7781" stroke-width="0.85"/>
+  <text x="266.00" y="52.00" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="7.5" fill="#6E7781" text-anchor="middle">30</text>
+  <line x1="307.00" y1="58.50" x2="307.00" y2="62" stroke="#6E7781" stroke-width="0.85"/>
+  <line x1="348.00" y1="55.00" x2="348.00" y2="62" stroke="#6E7781" stroke-width="0.85"/>
+  <text x="348.00" y="52.00" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="7.5" fill="#6E7781" text-anchor="middle">40</text>
+  <line x1="389.00" y1="58.50" x2="389.00" y2="62" stroke="#6E7781" stroke-width="0.85"/>
+  <line x1="430.00" y1="55.00" x2="430.00" y2="62" stroke="#6E7781" stroke-width="0.85"/>
+  <text x="430.00" y="52.00" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="7.5" fill="#6E7781" text-anchor="middle">50</text>
+  <line x1="471.00" y1="58.50" x2="471.00" y2="62" stroke="#6E7781" stroke-width="0.85"/>
+  <line x1="512.00" y1="55.00" x2="512.00" y2="62" stroke="#6E7781" stroke-width="0.85"/>
+  <text x="512.00" y="52.00" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="7.5" fill="#6E7781" text-anchor="middle">60</text>
+  <line x1="553.00" y1="58.50" x2="553.00" y2="62" stroke="#6E7781" stroke-width="0.85"/>
+  <line x1="594.00" y1="55.00" x2="594.00" y2="62" stroke="#6E7781" stroke-width="0.85"/>
+  <text x="594.00" y="52.00" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="7.5" fill="#6E7781" text-anchor="middle">70</text>
+  <line x1="635.00" y1="58.50" x2="635.00" y2="62" stroke="#6E7781" stroke-width="0.85"/>
+  <line x1="676.00" y1="55.00" x2="676.00" y2="62" stroke="#6E7781" stroke-width="0.85"/>
+  <text x="676.00" y="52.00" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="7.5" fill="#6E7781" text-anchor="middle">80</text>
+  <line x1="717.00" y1="58.50" x2="717.00" y2="62" stroke="#6E7781" stroke-width="0.85"/>
+  <line x1="758.00" y1="55.00" x2="758.00" y2="62" stroke="#6E7781" stroke-width="0.85"/>
+  <text x="758.00" y="52.00" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="7.5" fill="#6E7781" text-anchor="middle">90</text>
+  <line x1="799.00" y1="58.50" x2="799.00" y2="62" stroke="#6E7781" stroke-width="0.85"/>
+  <line x1="840.00" y1="55.00" x2="840.00" y2="62" stroke="#6E7781" stroke-width="0.85"/>
+  <text x="840.00" y="52.00" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="7.5" fill="#6E7781" text-anchor="end">100</text>
+  <rect x="20.00" y="66" width="304.37" height="22" fill="#E84E1B"/>
+  <rect x="326.37" y="66" width="235.93" height="22" fill="#C87D1A"/>
+  <rect x="564.30" y="66" width="74.66" height="22" fill="#2563EB"/>
+  <rect x="640.95" y="66" width="54.80" height="22" fill="#0F766E"/>
+  <rect x="697.76" y="66" width="51.67" height="22" fill="#64748B"/>
+  <rect x="751.43" y="66" width="88.57" height="22" fill="#94A3B8"/>
+  <rect x="20.00" y="110.00" width="8" height="8" fill="#E84E1B"/>
+  <text x="34.00" y="118.00" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" fill="#1B1F24">TypeScript</text>
+  <text x="275.33" y="118.00" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" fill="#424A53" text-anchor="end">37.4% &#183; 8.64 MB</text>
+  <rect x="293.33" y="110.00" width="8" height="8" fill="#C87D1A"/>
+  <text x="307.33" y="118.00" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" fill="#1B1F24">Python</text>
+  <text x="548.67" y="118.00" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" fill="#424A53" text-anchor="end">29.0% &#183; 6.71 MB</text>
+  <rect x="566.67" y="110.00" width="8" height="8" fill="#2563EB"/>
+  <text x="580.67" y="118.00" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" fill="#1B1F24">C++</text>
+  <text x="822.00" y="118.00" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" fill="#424A53" text-anchor="end">9.3% &#183; 2.16 MB</text>
+  <rect x="20.00" y="136.00" width="8" height="8" fill="#0F766E"/>
+  <text x="34.00" y="144.00" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" fill="#1B1F24">Swift</text>
+  <text x="275.33" y="144.00" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" fill="#424A53" text-anchor="end">6.9% &#183; 1.60 MB</text>
+  <rect x="293.33" y="136.00" width="8" height="8" fill="#64748B"/>
+  <text x="307.33" y="144.00" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" fill="#1B1F24">Rust</text>
+  <text x="548.67" y="144.00" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" fill="#424A53" text-anchor="end">6.5% &#183; 1.51 MB</text>
+  <rect x="566.67" y="136.00" width="8" height="8" fill="#94A3B8"/>
+  <text x="580.67" y="144.00" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" fill="#1B1F24">Other</text>
+  <text x="822.00" y="144.00" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" fill="#424A53" text-anchor="end">10.8% &#183; 2.50 MB</text>
+</svg>
