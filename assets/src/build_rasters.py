@@ -22,34 +22,58 @@ from PIL import Image, ImageOps
 ASSETS_DIR = Path(__file__).resolve().parent.parent
 PROJECTS_DIR = Path.home() / "Projects"
 
+CRUCIBLE_THUMB_SOURCE = (
+    PROJECTS_DIR / "Crucible-FEA/docs/assets/images/pub/actuator_contour_fields.png"
+)
+
 CAD_SOURCES = {
-    "cad-piston-crankshaft-thumb.webp": PROJECTS_DIR
-    / "CAD/piston-crankshaft-cad/assets/images/piston_detail.png",
-    "cad-liquid-rocket-injector-thumb.webp": PROJECTS_DIR
-    / "CAD/liquid-rocket-injector-plate/screenshots/rocket_injector_baseline_section_xz_iso.png",
-    "cad-avionics-cold-plate-thumb.webp": PROJECTS_DIR
-    / "CAD/avionics-liquid-cold-plate/screenshots/coldplate_v1_serpentine/coldplate_v1_serpentine_open_top_iso.png",
-    "cad-humanoid-hand-thumb.webp": PROJECTS_DIR
-    / "CAD/humanoid-hand/screenshots/hand_pose1_open/hand_pose1_palmar_iso.png",
-    "cad-qdd-actuator-thumb.webp": PROJECTS_DIR
-    / "CAD/qdd-actuator-module/screenshots/qdd_v2_high_cooling_light/qdd_v2_high_cooling_light_quarter_section_iso.png",
-    "cad-gt-rear-wing-thumb.webp": PROJECTS_DIR
-    / "CAD/motorsport-rear-wing/screenshots/gt_front_quarter_iso.png",
+    "cad-piston-crankshaft-thumb.webp": (
+        ASSETS_DIR / "crankshaft_rotation.gif",
+        0,
+    ),
+    "cad-liquid-rocket-injector-thumb.webp": (
+        PROJECTS_DIR
+        / "CAD/liquid-rocket-injector-plate/screenshots/rocket_injector_baseline_section_xz_iso.png",
+        None,
+    ),
+    "cad-avionics-cold-plate-thumb.webp": (
+        PROJECTS_DIR
+        / "CAD/avionics-liquid-cold-plate/screenshots/coldplate_v1_serpentine/coldplate_v1_serpentine_open_top_iso.png",
+        None,
+    ),
+    "cad-humanoid-hand-thumb.webp": (
+        PROJECTS_DIR
+        / "CAD/humanoid-hand/screenshots/hand_pose1_open/hand_pose1_palmar_iso.png",
+        None,
+    ),
+    "cad-qdd-actuator-thumb.webp": (
+        PROJECTS_DIR
+        / "CAD/qdd-actuator-module/screenshots/qdd_v2_high_cooling_light/qdd_v2_high_cooling_light_quarter_section_iso.png",
+        None,
+    ),
+    "cad-gt-rear-wing-thumb.webp": (
+        PROJECTS_DIR
+        / "CAD/motorsport-rear-wing/screenshots/v4_high_load_gurney_iso_front.png",
+        None,
+    ),
 }
 
 FEATURED_SOURCES = {
     "ak-vortex-featured.webp": (
         PROJECTS_DIR
         / "aerodynamics/AK-Vortex/docs/assets/images/cases3d/3d_reentry_capsule_a0_velocity.png",
+        None,
         (800, 533),
     ),
     "crucible-fea-featured.webp": (
-        PROJECTS_DIR / "Crucible-FEA/docs/assets/gt_wing_fsi/gt_wing_split_hero_v3.png",
+        CRUCIBLE_THUMB_SOURCE,
+        None,
         (800, 533),
     ),
     "humanoid-hand-featured.webp": (
         PROJECTS_DIR
-        / "CAD/humanoid-hand/screenshots/hand_pose2_pinch/hand_pose2_palmar_iso.png",
+        / "CAD/humanoid-hand/screenshots/hand_pose1_open/hand_pose1_palmar_iso.png",
+        None,
         (800, 533),
     ),
 }
@@ -74,9 +98,11 @@ OPTIMIZE_PNG = [
 ]
 
 
-def load_rgb(path: Path) -> Image.Image:
-    """Open an image and flatten any alpha channel over its corner background."""
+def load_rgb(path: Path, frame: int | None = None) -> Image.Image:
+    """Open an image or GIF frame and flatten any alpha channel over white."""
     image = Image.open(path)
+    if frame is not None:
+        image.seek(frame)
     if image.mode == "RGBA":
         alpha = image.getchannel("A")
         if alpha.getextrema()[0] < 255:
@@ -165,8 +191,8 @@ def save_webp(image: Image.Image, filename: str, max_kb: int = 150) -> None:
 
 
 def build_cad_thumbnails() -> None:
-    for filename, source in CAD_SOURCES.items():
-        image = load_rgb(source)
+    for filename, (source, frame) in CAD_SOURCES.items():
+        image = load_rgb(source, frame)
         bbox = detect_bbox(image)
         cropped = crop_to_aspect(image, 4.0 / 3.0, bbox, margin=0.075)
         thumb = ImageOps.fit(cropped, (640, 480), method=Image.Resampling.LANCZOS)
@@ -174,8 +200,8 @@ def build_cad_thumbnails() -> None:
 
 
 def build_featured_images() -> None:
-    for filename, (source, size) in FEATURED_SOURCES.items():
-        image = load_rgb(source)
+    for filename, (source, frame, size) in FEATURED_SOURCES.items():
+        image = load_rgb(source, frame)
         aspect = size[0] / size[1]
         if image.width / image.height > aspect:
             bbox = (0, 0, image.width, image.height)
@@ -221,6 +247,18 @@ def build_row_thumbnails() -> None:
         frame, (320, 200), method=Image.Resampling.LANCZOS, centering=(0.5, 0.55)
     )
     save_webp(thumb, "void-chaser-thumb.webp", max_kb=60)
+
+    crucible = load_rgb(CRUCIBLE_THUMB_SOURCE)
+    crucible_thumb = ImageOps.pad(
+        crucible,
+        (320, 160),
+        method=Image.Resampling.LANCZOS,
+        color=(255, 255, 255),
+        centering=(0.5, 0.5),
+    )
+    out_path = ASSETS_DIR / "crucible-fea-thumb.png"
+    crucible_thumb.save(out_path, "PNG", optimize=True, compress_level=9)
+    print(f"wrote {out_path} ({out_path.stat().st_size // 1024} KB)")
 
 
 def optimize_existing_pngs() -> None:

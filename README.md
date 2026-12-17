@@ -34,7 +34,7 @@ MRT collision · Smagorinsky LES · 11 3D studies · one-way FSI
 </td>
 <td width="33%" align="center" valign="top">
 
-<img src="assets/crucible-fea-featured.webp" alt="Crucible-FEA coupled GT wing CFD and FEA hero" width="100%" />
+<img src="assets/crucible-fea-featured.webp" alt="Crucible-FEA actuator housing thermal and shock stress contours" width="100%" />
 
 ### [Crucible-FEA](https://github.com/ajeet-krish/Crucible-FEA)
 **C++20 Finite Element Structural Solver**
@@ -46,7 +46,7 @@ MRT collision · Smagorinsky LES · 11 3D studies · one-way FSI
 </td>
 <td width="33%" align="center" valign="top">
 
-<img src="assets/humanoid-hand-featured.webp" alt="Humanoid Dexterous Hand pinch pose CAD render" width="100%" />
+<img src="assets/humanoid-hand-featured.webp" alt="Humanoid dexterous hand open pose CAD render" width="100%" />
 
 ### [Humanoid Dexterous Hand](https://github.com/ajeet-krish/robotic-hand)
 **46-Body Dexterous Hand CAD**
@@ -75,7 +75,7 @@ Four-bar fingers · open, pinch, grasp poses · zero interference
 <tr>
 <td width="33%" align="center" valign="top">
 
-<a href="https://github.com/ajeet-krish/piston-crankshaft-cad"><img src="assets/cad-piston-crankshaft-thumb.webp" alt="Piston-Crankshaft CAD assembly render" width="100%" /></a>
+<a href="https://github.com/ajeet-krish/piston-crankshaft-cad"><img src="assets/cad-piston-crankshaft-thumb.webp" alt="Piston-Crankshaft CAD four-piston assembly render" width="100%" /></a>
 
 <b><a href="https://github.com/ajeet-krish/piston-crankshaft-cad">Piston-Crankshaft CAD</a></b><br>
 <code>Fusion 360</code> <code>FreeCAD</code> <code>GD&amp;T</code><br>
@@ -122,7 +122,7 @@ Four-body cold plate with three internal cores and a three-sheet Rev B2 drawing 
 </td>
 <td width="33%" align="center" valign="top">
 
-<a href="https://github.com/ajeet-krish/motorsport-rear-wing"><img src="assets/cad-gt-rear-wing-thumb.webp" alt="GT swan-neck rear wing CAD render" width="100%" /></a>
+<a href="https://github.com/ajeet-krish/motorsport-rear-wing"><img src="assets/cad-gt-rear-wing-thumb.webp" alt="GT swan-neck rear wing V4 high-load Gurney CAD render" width="100%" /></a>
 
 <b><a href="https://github.com/ajeet-krish/motorsport-rear-wing">GT Swan-Neck Rear Wing CAD</a></b><br>
 <code>SolidCraft</code> <code>STEP AP214</code> <code>Python</code><br>
@@ -151,7 +151,7 @@ Pure-Rust GPU LBM and compressible FVM solver with 11 3D studies, 42 tests, and 
 </tr>
 <tr>
 <td width="88" align="center">
-<img src="assets/crucible-fea-thumb.png" width="80" alt="Crucible-FEA thumbnail" />
+<img src="assets/crucible-fea-thumb.png" width="80" alt="Crucible-FEA actuator housing thermal and shock stress thumbnail" />
 </td>
 <td>
 <b><a href="https://github.com/ajeet-krish/Crucible-FEA">Crucible-FEA</a></b><br>
