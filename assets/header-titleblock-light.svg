@@ -90,5 +90,5 @@
 
   <!-- Bottom Discipline Strip -->
   <text x="550" y="179" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" letter-spacing="1.5" fill="#6E7781">MECHANICAL ENGINEERING</text>
-  <text x="550" y="203" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" letter-spacing="0.6" fill="#424A53">CFD &#183; FEA &#183; FLIGHT DYNAMICS &#183; GNC</text>
+  <text x="550" y="203" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" letter-spacing="0.6" fill="#424A53">CAD &#183; CFD &#183; FEA &#183; FLIGHT DYNAMICS &#183; GNC</text>
 </svg>

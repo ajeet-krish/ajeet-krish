@@ -22,38 +22,38 @@ Mechanical Engineering graduate building high-performance C++ and Rust physics s
 <tr>
 <td width="33%" align="center" valign="top">
 
-<img src="assets/flow_viz_demo.gif" alt="AK-Vortex Flow Visualization" width="100%" />
+<img src="assets/ak-vortex-featured.webp" alt="AK-Vortex 3D re-entry capsule CFD flow field" width="100%" />
 
 ### [AK-Vortex](https://github.com/ajeet-krish/AK-Vortex)
-**C++ Lattice Boltzmann CFD Solver**
+**Pure-Rust GPU LBM &amp; Compressible CFD Solver**
 
-`C++` · `Python` · `Rust`
+`Rust` · `wgpu` · `WGSL` · `Python`
 
-MRT collision · Smagorinsky LES · Bouzidi bounce-back · AMR
+MRT collision · Smagorinsky LES · 11 3D studies · one-way FSI
 
 </td>
 <td width="33%" align="center" valign="top">
 
-<img src="assets/cantilever_deformed_mesh.png" alt="Crucible-FEA Deformed Mesh" width="100%" />
+<img src="assets/crucible-fea-featured.webp" alt="Crucible-FEA coupled GT wing CFD and FEA hero" width="100%" />
 
 ### [Crucible-FEA](https://github.com/ajeet-krish/Crucible-FEA)
-**C++ Finite Element Structural Solver**
+**C++20 Finite Element Structural Solver**
 
-`C++` · `Python`
+`C++20` · `OpenMP` · `Eigen3` · `Python`
 
-6 element types · Cholesky + CG solvers · Adaptive refinement
+20 benchmarks · 82 tests · buckling, J2 plasticity, contact · 3D thermal
 
 </td>
 <td width="33%" align="center" valign="top">
 
-<img src="assets/3d-orbit-view.gif" alt="Zenith 3D Orbit View" width="100%" />
+<img src="assets/humanoid-hand-featured.webp" alt="Humanoid Dexterous Hand pinch pose CAD render" width="100%" />
 
-### [Zenith](https://github.com/ajeet-krish/zenith)
-**Browser-Based Satellite Mission Planner**
+### [Humanoid Dexterous Hand](https://github.com/ajeet-krish/robotic-hand)
+**46-Body Dexterous Hand CAD**
 
-`React` · `C++`
+`SolidCraft` · `STEP AP214` · `Python`
 
-SGP4 C++ engine · 3D orbit viz · Hohmann transfers · Walker constellations
+Four-bar fingers · open, pinch, grasp poses · zero interference
 
 </td>
 </tr>
@@ -69,8 +69,73 @@ SGP4 C++ engine · 3D orbit viz · Hohmann transfers · Walker constellations
   </picture>
 </p>
 
+### Mechanical Design &amp; CAD <sub>6 projects</sub>
+
+<table>
+<tr>
+<td width="33%" align="center" valign="top">
+
+<a href="https://github.com/ajeet-krish/piston-crankshaft-cad"><img src="assets/cad-piston-crankshaft-thumb.webp" alt="Piston-Crankshaft CAD assembly render" width="100%" /></a>
+
+<b><a href="https://github.com/ajeet-krish/piston-crankshaft-cad">Piston-Crankshaft CAD</a></b><br>
+<code>Fusion 360</code> <code>FreeCAD</code> <code>GD&amp;T</code><br>
+4-piston inline assembly with ASME Y14.5 tolerancing, FEA validation, and DFM analysis
+
+</td>
+<td width="33%" align="center" valign="top">
+
+<a href="https://github.com/ajeet-krish/liquid-rocket-injector-plate"><img src="assets/cad-liquid-rocket-injector-thumb.webp" alt="Liquid rocket injector plate and manifold section render" width="100%" /></a>
+
+<b><a href="https://github.com/ajeet-krish/liquid-rocket-injector-plate">Liquid Rocket Injector Plate &amp; Manifold CAD</a></b><br>
+<code>SolidCraft</code> <code>STEP AP214</code> <code>Python</code><br>
+Parametric four-body injector with 49 metering orifices, 12-window baffle, and watertight fluid domain
+
+</td>
+<td width="33%" align="center" valign="top">
+
+<a href="https://github.com/ajeet-krish/avionics-liquid-cold-plate"><img src="assets/cad-avionics-cold-plate-thumb.webp" alt="Avionics liquid cold plate open top render" width="100%" /></a>
+
+<b><a href="https://github.com/ajeet-krish/avionics-liquid-cold-plate">Compact Spacecraft Avionics Liquid Cold Plate</a></b><br>
+<code>SolidCraft</code> <code>ASME Y14.5-2018</code> <code>STEP AP214</code><br>
+Four-body cold plate with three internal cores and a three-sheet Rev B2 drawing package
+
+</td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top">
+
+<a href="https://github.com/ajeet-krish/robotic-hand"><img src="assets/cad-humanoid-hand-thumb.webp" alt="Humanoid dexterous hand open pose render" width="100%" /></a>
+
+<b><a href="https://github.com/ajeet-krish/robotic-hand">Humanoid Dexterous Hand</a></b><br>
+<code>SolidCraft</code> <code>STEP AP214</code> <code>Python</code><br>
+46-body five-finger hand with four-bar fingers and verified open, pinch, and grasp poses
+
+</td>
+<td width="33%" align="center" valign="top">
+
+<a href="https://github.com/ajeet-krish/qdd-actuator-module"><img src="assets/cad-qdd-actuator-thumb.webp" alt="Hollow-bore QDD actuator quarter section render" width="100%" /></a>
+
+<b><a href="https://github.com/ajeet-krish/qdd-actuator-module">Hollow-Bore QDD Actuator Module</a></b><br>
+<code>SolidCraft</code> <code>ASME Y14.5-2018</code> <code>STEP AP214</code><br>
+15-body actuator with 4:1 planetary gearset, Ø14 mm hollow bore, and Rev B3 drawing package
+
+</td>
+<td width="33%" align="center" valign="top">
+
+<a href="https://github.com/ajeet-krish/motorsport-rear-wing"><img src="assets/cad-gt-rear-wing-thumb.webp" alt="GT swan-neck rear wing CAD render" width="100%" /></a>
+
+<b><a href="https://github.com/ajeet-krish/motorsport-rear-wing">GT Swan-Neck Rear Wing CAD</a></b><br>
+<code>SolidCraft</code> <code>STEP AP214</code> <code>Python</code><br>
+Parametric nine-body GT wing with four verified variants and fused CFD wall shells
+
+</td>
+</tr>
+</table>
+
+<br>
+
 <details>
-<summary><b>Simulation &amp; Solvers: CFD, FEA &amp; CAD</b> (7 projects)</summary>
+<summary><b>CFD &amp; FEA Simulation</b> (5 projects)</summary>
 <br>
 
 <table>
@@ -80,8 +145,8 @@ SGP4 C++ engine · 3D orbit viz · Hohmann transfers · Walker constellations
 </td>
 <td>
 <b><a href="https://github.com/ajeet-krish/AK-Vortex">AK-Vortex</a></b><br>
-<code>C++</code> <code>Rust</code> <code>Python</code><br>
-LBM CFD solver with MRT, LES, AMR, Rust desktop app, and PINN surrogate
+<code>Rust</code> <code>wgpu</code> <code>WGSL</code> <code>Python</code><br>
+Pure-Rust GPU LBM and compressible FVM solver with 11 3D studies, 42 tests, and one-way FSI
 </td>
 </tr>
 <tr>
@@ -90,8 +155,8 @@ LBM CFD solver with MRT, LES, AMR, Rust desktop app, and PINN surrogate
 </td>
 <td>
 <b><a href="https://github.com/ajeet-krish/Crucible-FEA">Crucible-FEA</a></b><br>
-<code>C++</code> <code>Python</code><br>
-6-element FEA solver with nonlinear dynamics, contact, and desktop app
+<code>C++20</code> <code>OpenMP</code> <code>Eigen3</code> <code>Python</code><br>
+C++20 FEA solver with 20 benchmarks, 82 tests, 11 3D hardware studies, and GT wing FSI
 </td>
 </tr>
 <tr>
@@ -109,19 +174,9 @@ Apollo CM re-entry RANS analysis at Mach 5 to 15.6, validated against analytical
 <img src="assets/rocket-nozzle-cfd-thumb.png" width="80" alt="Rocket Nozzle CFD thumbnail" />
 </td>
 <td>
-<b><a href="https://github.com/ajeet-krish/rocket-nozzle-cfd">Rocket Nozzle CFD</a></b><br>
+<b><a href="https://github.com/ajeet-krish/Rocket-Nozzle-CFD">Rocket Nozzle CFD</a></b><br>
 <code>Python</code> <code>SU2</code> <code>Gmsh</code><br>
 Compressible Euler and RANS analysis of converging-diverging nozzles with triple validation and parametric sweeps
-</td>
-</tr>
-<tr>
-<td width="88" align="center">
-<img src="assets/airfoil-cfd-thumb.png" width="80" alt="Airfoil CFD Explorer thumbnail" />
-</td>
-<td>
-<b><a href="https://github.com/ajeet-krish/Airfoil_CFD">Airfoil CFD Explorer</a></b><br>
-<code>Python</code> <code>SU2</code> <code>Gmsh</code><br>
-Automated RANS pipeline with NACA 0012 validation and CST shape optimization
 </td>
 </tr>
 <tr>
@@ -134,22 +189,12 @@ Automated RANS pipeline with NACA 0012 validation and CST shape optimization
 Magnus effect, vortex shedding, wake drafting, and tactical formation flow
 </td>
 </tr>
-<tr>
-<td width="88" align="center">
-<img src="assets/crankshaft_rotation.gif" width="80" alt="Piston-Crankshaft CAD animation" />
-</td>
-<td>
-<b><a href="https://github.com/ajeet-krish/piston-crankshaft-cad">Piston-Crankshaft CAD</a></b><br>
-<code>Fusion 360</code> <code>FreeCAD</code> <code>GD&amp;T</code><br>
-4-piston inline assembly with ASME Y14.5 tolerancing, FEA validation, and DFM analysis
-</td>
-</tr>
 </table>
 
 </details>
 
 <details>
-<summary><b>Aerospace &amp; Autonomy: Flight Dynamics &amp; GNC</b> (4 projects)</summary>
+<summary><b>Aerospace &amp; Autonomy</b> (4 projects)</summary>
 <br>
 
 <table>
@@ -159,7 +204,7 @@ Magnus effect, vortex shedding, wake drafting, and tactical formation flow
 </td>
 <td>
 <b><a href="https://github.com/ajeet-krish/zenith">Zenith</a></b><br>
-<code>React</code> <code>C++</code><br>
+<code>React</code> <code>C++</code> <code>TypeScript</code><br>
 Interactive satellite mission planner and orbital mechanics educational tool
 </td>
 </tr>
@@ -179,7 +224,7 @@ Browser UAV autopilot simulator with a Rust GNC core (15-state EKF, NLGL guidanc
 </td>
 <td>
 <b><a href="https://github.com/ajeet-krish/AstroSim">AstroSim</a></b><br>
-<code>C++</code> <code>Python</code><br>
+<code>C++17</code> <code>Eigen3</code> <code>ImGui</code><br>
 ADCS simulator with sensor models, EKF attitude determination, and FDIR
 </td>
 </tr>
@@ -191,6 +236,75 @@ ADCS simulator with sensor models, EKF attitude determination, and FDIR
 <b><a href="https://github.com/ajeet-krish/SwarmGNC">SwarmGNC</a></b><br>
 <code>C++</code> <code>Python</code> <code>Rust</code><br>
 7-drone swarm with LQR control, artificial potential fields, FDIR, and Rust GCS
+</td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><b>Competitions &amp; Software</b> (6 projects)</summary>
+<br>
+
+<table>
+<tr>
+<td width="88" align="center">
+<img src="assets/gearflow-thumb.png" width="80" alt="GearFlow CFD agent thumbnail" />
+</td>
+<td>
+<b><a href="https://github.com/ajeet-krish/gearflow">GearFlow</a></b><br>
+<code>React</code> <code>TypeScript</code> <code>Python</code> <code>Rust</code><br>
+Meta Global AI hackathon: agentic interface where an AI sets up, runs, and explains CFD simulations from plain language. <a href="https://gearflow-five.vercel.app">Live site</a>
+</td>
+</tr>
+<tr>
+<td width="88" align="center">
+<img src="assets/stormfund-thumb.png" width="80" alt="Storm Fund weather forecast thumbnail" />
+</td>
+<td>
+<b><a href="https://github.com/ajeet-krish/stormfund">Storm Fund</a></b><br>
+<code>Python</code> <code>React</code><br>
+Sheridan Datathon: visualizes a bank account as a live weather forecast with runway analysis and shock simulation. <a href="https://www.stormfund.work">Live site</a>
+</td>
+</tr>
+<tr>
+<td width="88" align="center">
+<img src="assets/cybersend-thumb.svg" width="80" alt="CyberSend climbing logbook logo" />
+</td>
+<td>
+<b><a href="https://github.com/ajeet-krish/cybersend">CyberSend</a></b><br>
+<code>Swift</code> <code>SwiftUI</code> <code>Core ML</code><br>
+Local-first iOS bouldering logbook: sessions, grades, photo tagging, on-device pose ML, zero accounts
+</td>
+</tr>
+<tr>
+<td width="88" align="center">
+<img src="assets/halftime-thumb.webp" width="80" alt="Halftime sports prediction market cockpit thumbnail" />
+</td>
+<td>
+<b><a href="https://github.com/ajeet-krish/halftime">Halftime</a></b><br>
+<code>React</code> <code>Rust</code> <code>Solana</code><br>
+Read-only sports prediction market cockpit with ESPN match telemetry, integer-cent PnL engine, and Solana devnet provenance. <a href="https://halftimesports.vercel.app">Live site</a>
+</td>
+</tr>
+<tr>
+<td width="88" align="center">
+<img src="assets/void-chaser-thumb.webp" width="80" alt="Void Chaser 3D space dash thumbnail" />
+</td>
+<td>
+<b><a href="https://github.com/ajeet-krish/void-chaser">Void Chaser</a></b><br>
+<code>Next.js</code> <code>TypeScript</code> <code>Three.js</code><br>
+Browser 3D endless space dash with deterministic runner, Flight Director HUD, and 6-tool MCP endpoint. <a href="https://factsheet-stimulus-parched-swear.artifacts.sant.ai">Live site</a>
+</td>
+</tr>
+<tr>
+<td width="88" align="center">
+<img src="assets/ember-thumb.webp" width="80" alt="EMBER NASA fire-safety evidence mapper thumbnail" />
+</td>
+<td>
+<b><a href="https://github.com/AshraySikka/NASA-Space-App">EMBER</a></b><br>
+<code>TypeScript</code> <code>Python</code> <code>Three.js</code><br>
+NASA Space Apps fire-safety evidence mapper with 3D flame simulator, flammability map, and citation-linked ratings. <a href="https://nasa-space-app-six.vercel.app/">Live site</a>
 </td>
 </tr>
 </table>
@@ -240,45 +354,6 @@ Venture debt sizing, pricing, schedules, and covenant engine with integer cents 
 <b><a href="https://github.com/ajeet-krish/aml-sentinel">AML Sentinel</a></b><br>
 <code>Python</code><br>
 Rules-plus-graph AML transaction monitoring and alert triage over the PKDD'99 financial ledger, with deterministic byte-identical builds and golden fixtures
-</td>
-</tr>
-</table>
-
-</details>
-
-<details>
-<summary><b>Competitions &amp; Independent Builds</b> (3 projects)</summary>
-<br>
-
-<table>
-<tr>
-<td width="88" align="center">
-<img src="assets/gearflow-thumb.png" width="80" alt="GearFlow CFD agent thumbnail" />
-</td>
-<td>
-<b><a href="https://github.com/ajeet-krish/gearflow">GearFlow</a></b><br>
-<code>React</code> <code>TypeScript</code> <code>Python</code> <code>Rust</code><br>
-Meta Global AI hackathon: agentic interface where an AI sets up, runs, and explains CFD simulations from plain language
-</td>
-</tr>
-<tr>
-<td width="88" align="center">
-<img src="assets/stormfund-thumb.png" width="80" alt="Storm Fund weather forecast thumbnail" />
-</td>
-<td>
-<b><a href="https://github.com/ajeet-krish/stormfund">Storm Fund</a></b><br>
-<code>Python</code> <code>React</code><br>
-Sheridan Datathon: visualizes a bank account as a live weather forecast with runway analysis and shock simulation
-</td>
-</tr>
-<tr>
-<td width="88" align="center">
-<img src="assets/cybersend-thumb.svg" width="80" alt="CyberSend climbing logbook logo" />
-</td>
-<td>
-<b><a href="https://github.com/ajeet-krish/cybersend">CyberSend</a></b><br>
-<code>Swift</code> <code>SwiftUI</code> <code>Core ML</code><br>
-Local-first iOS bouldering logbook: sessions, grades, photo tagging, on-device pose ML, zero accounts
 </td>
 </tr>
 </table>

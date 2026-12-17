@@ -20,7 +20,9 @@ from pathlib import Path
 ASSETS_DIR = Path(__file__).resolve().parent.parent
 
 FONT_SANS = "ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif"
-FONT_MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+FONT_MONO = (
+    "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+)
 
 THEMES: dict[str, dict[str, str]] = {
     "dark": {
@@ -64,7 +66,12 @@ def naca2412_points(
     origin_y: float = 116.0,
     aoa_deg: float = 6.0,
     samples: int = 44,
-) -> tuple[list[tuple[float, float]], tuple[float, float], tuple[float, float], list[tuple[float, float]]]:
+) -> tuple[
+    list[tuple[float, float]],
+    tuple[float, float],
+    tuple[float, float],
+    list[tuple[float, float]],
+]:
     """Compute rotated NACA 2412 airfoil contour, chord endpoints, and pressure tap points."""
     m = 0.02
     p = 0.4
@@ -143,13 +150,38 @@ def render_titleblock(theme: dict[str, str]) -> str:
 
     # Streamlines curving cleanly around the airfoil
     streamlines = [
-        ("M 26 42 C 130 42, 210 34, 310 40 C 390 45, 450 48, 518 46", "3.8s", "0s", False),
-        ("M 26 66 C 120 64, 188 48, 286 52 C 375 56, 445 64, 518 66", "3.4s", "-1.1s", True),
-        ("M 26 90 C 102 88, 150 68, 244 68 C 345 68, 422 86, 518 92", "3.6s", "-0.5s", False),
+        (
+            "M 26 42 C 130 42, 210 34, 310 40 C 390 45, 450 48, 518 46",
+            "3.8s",
+            "0s",
+            False,
+        ),
+        (
+            "M 26 66 C 120 64, 188 48, 286 52 C 375 56, 445 64, 518 66",
+            "3.4s",
+            "-1.1s",
+            True,
+        ),
+        (
+            "M 26 90 C 102 88, 150 68, 244 68 C 345 68, 422 86, 518 92",
+            "3.6s",
+            "-0.5s",
+            False,
+        ),
         ("M 26 114 C 76 114, 108 106, 134 102", "4.2s", "-1.8s", True),
         ("M 378 134 C 428 134, 472 130, 518 128", "4.0s", "-0.7s", False),
-        ("M 26 142 C 118 144, 198 156, 294 156 C 385 156, 448 148, 518 146", "4.1s", "-2.2s", False),
-        ("M 26 168 C 132 168, 224 176, 326 174 C 412 172, 464 166, 518 164", "4.6s", "-1.4s", False),
+        (
+            "M 26 142 C 118 144, 198 156, 294 156 C 385 156, 448 148, 518 146",
+            "4.1s",
+            "-2.2s",
+            False,
+        ),
+        (
+            "M 26 168 C 132 168, 224 176, 326 174 C 412 172, 464 166, 518 164",
+            "4.6s",
+            "-1.4s",
+            False,
+        ),
     ]
 
     stream_svg = []
@@ -279,7 +311,7 @@ def render_titleblock(theme: dict[str, str]) -> str:
 
   <!-- Bottom Discipline Strip -->
   <text x="550" y="179" font-family="{FONT_MONO}" font-size="8.5" letter-spacing="1.5" fill="{theme["muted"]}">MECHANICAL ENGINEERING</text>
-  <text x="550" y="203" font-family="{FONT_MONO}" font-size="10" letter-spacing="0.6" fill="{theme["secondary"]}">CFD &#183; FEA &#183; FLIGHT DYNAMICS &#183; GNC</text>
+  <text x="550" y="203" font-family="{FONT_MONO}" font-size="10" letter-spacing="0.6" fill="{theme["secondary"]}">CAD &#183; CFD &#183; FEA &#183; FLIGHT DYNAMICS &#183; GNC</text>
 </svg>
 '''
 
@@ -383,12 +415,28 @@ def render_finance_thumb(kind: str) -> str:
 
 def render_tech_stack(theme: dict[str, str]) -> str:
     """Render the custom SVG Tech Stack Spec Sheet."""
-    w, h = 860, 214
+    w, h = 860, 256
     rows = [
-        ("01 // CAD & SIMULATION", "SolidWorks · Autodesk Fusion · FreeCAD · ANSYS · SU2 · OpenFOAM · Gmsh"),
-        ("02 // LANGUAGES & SYSTEMS", "C++ · Python · Rust · MATLAB · TypeScript · Swift"),
-        ("03 // ML, AI & AUTONOMY", "PyTorch · Physics-Informed Neural Networks · Computer Vision · AI Agent Harnesses"),
-        ("04 // FABRICATION & LAB", "CNC Machining · 3D Printing · Lathe & Mill Operations · MIG Welding · ASME Y14.5 GD&T"),
+        (
+            "01 // CAD & MECHANICAL DESIGN",
+            "SolidCraft · SolidWorks · Autodesk Fusion · FreeCAD · ASME Y14.5 · STEP AP214",
+        ),
+        (
+            "02 // SIMULATION & SOLVERS",
+            "SU2 · OpenFOAM · ANSYS · Gmsh · ParaView · wgpu · OpenMP · Eigen",
+        ),
+        (
+            "03 // LANGUAGES & SYSTEMS",
+            "Rust · C++20 · Python · TypeScript · MATLAB · Swift",
+        ),
+        (
+            "04 // ML, AI & AUTONOMY",
+            "PyTorch · Physics-Informed Neural Networks · Computer Vision · AI Agent Harnesses",
+        ),
+        (
+            "05 // FABRICATION & LAB",
+            "CNC Machining · 3D Printing · Lathe & Mill Operations · MIG Welding",
+        ),
     ]
 
     row_svg = []
@@ -401,13 +449,15 @@ def render_tech_stack(theme: dict[str, str]) -> str:
                 f'<line x1="1" y1="{y}" x2="{w - 1}" y2="{y}" stroke="{theme["rule"]}" stroke-width="1"/>'
             )
         cy = y + 25
-        row_svg.append(f'<rect x="16" y="{cy - 6}" width="5" height="5" fill="{theme["accent"]}"/>')
+        row_svg.append(
+            f'<rect x="16" y="{cy - 6}" width="5" height="5" fill="{theme["accent"]}"/>'
+        )
         row_svg.append(
             f'<text x="30" y="{cy}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" '
             f'letter-spacing="0.8" fill="{theme["ink"]}">{esc(domain)}</text>'
         )
         row_svg.append(
-            f'<text x="260" y="{cy}" font-family="{FONT_SANS}" font-size="12" '
+            f'<text x="260" y="{cy}" font-family="{FONT_SANS}" font-size="11.5" '
             f'fill="{theme["secondary"]}">{esc(tech)}</text>'
         )
 
@@ -456,7 +506,9 @@ def main() -> None:
             ("sec-05-connect", "05", "DISPATCH & LINKS"),
         ]
         for base, idx, title in sections:
-            write_asset(f"{base}-{theme_name}.svg", render_section_rule(idx, title, theme))
+            write_asset(
+                f"{base}-{theme_name}.svg", render_section_rule(idx, title, theme)
+            )
 
         buttons = [
             ("btn-linkedin", "LINKEDIN", "↗"),
