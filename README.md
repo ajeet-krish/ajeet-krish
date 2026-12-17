@@ -27,7 +27,7 @@ Mechanical Engineering graduate building high-performance C++ and Rust physics s
 ### [AK-Vortex](https://github.com/ajeet-krish/AK-Vortex)
 **Pure-Rust GPU LBM &amp; Compressible CFD Solver**
 
-`Rust` · `wgpu` · `WGSL` · `Python`
+`Rust` · `Python`
 
 MRT collision · Smagorinsky LES · 11 3D studies · one-way FSI
 
@@ -39,7 +39,7 @@ MRT collision · Smagorinsky LES · 11 3D studies · one-way FSI
 ### [Crucible-FEA](https://github.com/ajeet-krish/Crucible-FEA)
 **C++20 Finite Element Structural Solver**
 
-`C++20` · `OpenMP` · `Eigen3` · `Python`
+`C++` · `Python`
 
 20 benchmarks · 82 tests · buckling, J2 plasticity, contact · 3D thermal
 
@@ -51,7 +51,7 @@ MRT collision · Smagorinsky LES · 11 3D studies · one-way FSI
 ### [Humanoid Dexterous Hand](https://github.com/ajeet-krish/robotic-hand)
 **46-Body Dexterous Hand CAD**
 
-`SolidCraft` · `STEP AP214` · `Python`
+`Fusion` · `Python`
 
 Four-bar fingers · open, pinch, grasp poses · zero interference
 
@@ -69,7 +69,7 @@ Four-bar fingers · open, pinch, grasp poses · zero interference
   </picture>
 </p>
 
-### Mechanical Design &amp; CAD <sub>6 projects</sub>
+### Mechanical Design &amp; CAD
 
 <table>
 <tr>
@@ -77,8 +77,8 @@ Four-bar fingers · open, pinch, grasp poses · zero interference
 
 <a href="https://github.com/ajeet-krish/piston-crankshaft-cad"><img src="assets/cad-piston-crankshaft-thumb.webp" alt="Piston-Crankshaft CAD four-piston assembly render" width="100%" /></a>
 
-<b><a href="https://github.com/ajeet-krish/piston-crankshaft-cad">Piston-Crankshaft CAD</a></b><br>
-<code>Fusion 360</code> <code>FreeCAD</code> <code>GD&amp;T</code><br>
+<b><a href="https://github.com/ajeet-krish/piston-crankshaft-cad">Piston-Crankshaft</a></b><br>
+<code>Fusion</code> <code>FreeCAD</code> <code>GD&amp;T</code><br>
 4-piston inline assembly with ASME Y14.5 tolerancing, FEA validation, and DFM analysis
 
 </td>
@@ -86,8 +86,8 @@ Four-bar fingers · open, pinch, grasp poses · zero interference
 
 <a href="https://github.com/ajeet-krish/liquid-rocket-injector-plate"><img src="assets/cad-liquid-rocket-injector-thumb.webp" alt="Liquid rocket injector plate and manifold section render" width="100%" /></a>
 
-<b><a href="https://github.com/ajeet-krish/liquid-rocket-injector-plate">Liquid Rocket Injector Plate &amp; Manifold CAD</a></b><br>
-<code>SolidCraft</code> <code>STEP AP214</code> <code>Python</code><br>
+<b><a href="https://github.com/ajeet-krish/liquid-rocket-injector-plate">Liquid Rocket Injector Plate &amp; Manifold</a></b><br>
+<code>Fusion</code> <code>STEP AP214</code> <code>Python</code><br>
 Parametric four-body injector with 49 metering orifices, 12-window baffle, and watertight fluid domain
 
 </td>
@@ -96,7 +96,7 @@ Parametric four-body injector with 49 metering orifices, 12-window baffle, and w
 <a href="https://github.com/ajeet-krish/avionics-liquid-cold-plate"><img src="assets/cad-avionics-cold-plate-thumb.webp" alt="Avionics liquid cold plate open top render" width="100%" /></a>
 
 <b><a href="https://github.com/ajeet-krish/avionics-liquid-cold-plate">Compact Spacecraft Avionics Liquid Cold Plate</a></b><br>
-<code>SolidCraft</code> <code>ASME Y14.5-2018</code> <code>STEP AP214</code><br>
+<code>Fusion</code> <code>ASME Y14.5-2018</code> <code>STEP AP214</code><br>
 Four-body cold plate with three internal cores and a three-sheet Rev B2 drawing package
 
 </td>
@@ -107,7 +107,7 @@ Four-body cold plate with three internal cores and a three-sheet Rev B2 drawing 
 <a href="https://github.com/ajeet-krish/robotic-hand"><img src="assets/cad-humanoid-hand-thumb.webp" alt="Humanoid dexterous hand open pose render" width="100%" /></a>
 
 <b><a href="https://github.com/ajeet-krish/robotic-hand">Humanoid Dexterous Hand</a></b><br>
-<code>SolidCraft</code> <code>STEP AP214</code> <code>Python</code><br>
+<code>Fusion</code> <code>STEP AP214</code> <code>Python</code><br>
 46-body five-finger hand with four-bar fingers and verified open, pinch, and grasp poses
 
 </td>
@@ -116,7 +116,7 @@ Four-body cold plate with three internal cores and a three-sheet Rev B2 drawing 
 <a href="https://github.com/ajeet-krish/qdd-actuator-module"><img src="assets/cad-qdd-actuator-thumb.webp" alt="Hollow-bore QDD actuator quarter section render" width="100%" /></a>
 
 <b><a href="https://github.com/ajeet-krish/qdd-actuator-module">Hollow-Bore QDD Actuator Module</a></b><br>
-<code>SolidCraft</code> <code>ASME Y14.5-2018</code> <code>STEP AP214</code><br>
+<code>Fusion</code> <code>ASME Y14.5-2018</code> <code>STEP AP214</code><br>
 15-body actuator with 4:1 planetary gearset, Ø14 mm hollow bore, and Rev B3 drawing package
 
 </td>
@@ -124,8 +124,8 @@ Four-body cold plate with three internal cores and a three-sheet Rev B2 drawing 
 
 <a href="https://github.com/ajeet-krish/motorsport-rear-wing"><img src="assets/cad-gt-rear-wing-thumb.webp" alt="GT swan-neck rear wing V4 high-load Gurney CAD render" width="100%" /></a>
 
-<b><a href="https://github.com/ajeet-krish/motorsport-rear-wing">GT Swan-Neck Rear Wing CAD</a></b><br>
-<code>SolidCraft</code> <code>STEP AP214</code> <code>Python</code><br>
+<b><a href="https://github.com/ajeet-krish/motorsport-rear-wing">GT Swan-Neck Rear Wing</a></b><br>
+<code>Fusion</code> <code>STEP AP214</code> <code>Python</code><br>
 Parametric nine-body GT wing with four verified variants and fused CFD wall shells
 
 </td>
@@ -145,7 +145,7 @@ Parametric nine-body GT wing with four verified variants and fused CFD wall shel
 </td>
 <td>
 <b><a href="https://github.com/ajeet-krish/AK-Vortex">AK-Vortex</a></b><br>
-<code>Rust</code> <code>wgpu</code> <code>WGSL</code> <code>Python</code><br>
+<code>Rust</code> <code>Python</code><br>
 Pure-Rust GPU LBM and compressible FVM solver with 11 3D studies, 42 tests, and one-way FSI
 </td>
 </tr>
@@ -155,7 +155,7 @@ Pure-Rust GPU LBM and compressible FVM solver with 11 3D studies, 42 tests, and 
 </td>
 <td>
 <b><a href="https://github.com/ajeet-krish/Crucible-FEA">Crucible-FEA</a></b><br>
-<code>C++20</code> <code>OpenMP</code> <code>Eigen3</code> <code>Python</code><br>
+<code>C++</code> <code>Python</code><br>
 C++20 FEA solver with 20 benchmarks, 82 tests, 11 3D hardware studies, and GT wing FSI
 </td>
 </tr>
@@ -224,7 +224,7 @@ Browser UAV autopilot simulator with a Rust GNC core (15-state EKF, NLGL guidanc
 </td>
 <td>
 <b><a href="https://github.com/ajeet-krish/AstroSim">AstroSim</a></b><br>
-<code>C++17</code> <code>Eigen3</code> <code>ImGui</code><br>
+<code>C++</code> <code>Eigen3</code> <code>ImGui</code><br>
 ADCS simulator with sensor models, EKF attitude determination, and FDIR
 </td>
 </tr>
