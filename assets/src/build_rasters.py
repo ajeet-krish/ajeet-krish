@@ -82,12 +82,16 @@ ROW_SOURCES = {
     "halftime-thumb.webp": PROJECTS_DIR
     / "Hackathons/Solana Perps and Prediction Markets 2026/screenshots/live-match-market.png",
     "ember-thumb.webp": None,
+    "builder-day-mural-thumb.webp": None,
 }
 
 VOID_SOURCE = (
     PROJECTS_DIR / "Hackathons/Santai hackathon 2026/video/void-chaser-social.mp4"
 )
-EMBER_URL = "https://raw.githubusercontent.com/AshraySikka/NASA-Space-App/main/docs/images/01-overview.png"
+REMOTE_ROW_URLS = {
+    "ember-thumb.webp": "https://raw.githubusercontent.com/AshraySikka/NASA-Space-App/main/docs/images/01-overview.png",
+    "builder-day-mural-thumb.webp": "https://raw.githubusercontent.com/ajeet-krish/Builder-Day-Mural/main/final-mural.jpeg",
+}
 
 OPTIMIZE_PNG = [
     "hypersonic-body-cfd-thumb.png",
@@ -216,7 +220,7 @@ def build_featured_images() -> None:
 def build_row_thumbnails() -> None:
     for filename, source in ROW_SOURCES.items():
         if source is None:
-            data = urllib.request.urlopen(EMBER_URL, timeout=20).read()
+            data = urllib.request.urlopen(REMOTE_ROW_URLS[filename], timeout=20).read()
             image = Image.open(io.BytesIO(data)).convert("RGB")
         else:
             image = load_rgb(source)

@@ -413,6 +413,41 @@ def render_finance_thumb(kind: str) -> str:
 '''
 
 
+def render_anvil_mesh_thumb() -> str:
+    """Render a crisp 160x100 Braun instrument thumbnail for AnvilMesh."""
+    bg = "#14181F"
+    frame = "#3D4654"
+    rule = "#242B35"
+    ink = "#E6EDF3"
+    muted = "#636E7B"
+    accent = "#FF5A1F"
+    blue = "#4F8CC9"
+
+    return f'''<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="100" viewBox="0 0 160 100" role="img" aria-label="AnvilMesh tetrahedral CAD-to-mesh thumbnail">
+  <rect width="160" height="100" fill="{bg}" stroke="{frame}" stroke-width="1.25"/>
+  <line x1="0" y1="28" x2="160" y2="28" stroke="{rule}" stroke-width="0.8"/>
+  <text x="14" y="20" font-family="{FONT_MONO}" font-size="8.5" fill="{muted}" letter-spacing="1">MSH 4.1 T10</text>
+  <text x="146" y="20" font-family="{FONT_MONO}" font-size="8" fill="{accent}" text-anchor="end">SU2</text>
+  <g stroke="{frame}" stroke-width="1.1" fill="none" stroke-linejoin="round">
+    <polygon points="34,78 72,38 118,52 96,84"/>
+    <line x1="34" y1="78" x2="118" y2="52" stroke="{blue}" stroke-width="1.2"/>
+    <line x1="72" y1="38" x2="96" y2="84" stroke="{ink}" stroke-width="1.1"/>
+    <line x1="34" y1="78" x2="64" y2="62"/>
+    <line x1="72" y1="38" x2="64" y2="62"/>
+    <line x1="96" y1="84" x2="64" y2="62"/>
+    <line x1="118" y1="52" x2="64" y2="62"/>
+  </g>
+  <circle cx="34" cy="78" r="2.6" fill="{ink}"/>
+  <circle cx="72" cy="38" r="2.6" fill="{ink}"/>
+  <circle cx="118" cy="52" r="2.6" fill="{ink}"/>
+  <circle cx="96" cy="84" r="2.6" fill="{ink}"/>
+  <circle cx="64" cy="62" r="3.2" fill="{accent}"/>
+  <text x="146" y="86" font-family="{FONT_MONO}" font-size="7.5" fill="{muted}" text-anchor="end">TET10 / BL</text>
+</svg>
+'''
+
+
 def render_tech_stack(theme: dict[str, str]) -> str:
     """Render the custom SVG Tech Stack Spec Sheet."""
     w, h = 860, 256
@@ -423,7 +458,7 @@ def render_tech_stack(theme: dict[str, str]) -> str:
         ),
         (
             "02 // SIMULATION & SOLVERS",
-            "SU2 · OpenFOAM · ANSYS · Gmsh · ParaView · wgpu · OpenMP · Eigen",
+            "VortexCFD · CrucibleFEA · AnvilMesh · SU2 · OpenFOAM · ANSYS · Gmsh · ParaView",
         ),
         (
             "03 // LANGUAGES & SYSTEMS",
@@ -512,11 +547,13 @@ def main() -> None:
 
         buttons = [
             ("btn-linkedin", "LINKEDIN", "↗"),
+            ("btn-portfolio", "PORTFOLIO", "↗"),
             ("btn-email", "EMAIL", "→"),
         ]
         for base, label, glyph in buttons:
             write_asset(f"{base}-{theme_name}.svg", render_button(label, glyph, theme))
 
+    write_asset("anvil-mesh-thumb.svg", render_anvil_mesh_thumb())
     for kind in ("goc-rates", "settlement-race", "venture-debt", "aml-sentinel"):
         write_asset(f"{kind}-thumb.svg", render_finance_thumb(kind))
 

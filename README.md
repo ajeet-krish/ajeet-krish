@@ -6,7 +6,7 @@
   </picture>
 </p>
 
-Mechanical Engineering graduate building high-performance C++ and Rust physics solvers, flight dynamics pipelines, and spacecraft GNC systems. My work spans computational fluid dynamics, finite element analysis, orbital propagation, and attitude determination and control.
+Mechanical Engineering graduate building standalone C++20 and Rust physics solvers (VortexCFD, CrucibleFEA, AnvilMesh), CAD and CFD/FEA validated hardware systems, flight dynamics pipelines, and spacecraft GNC. My work spans GPU Lattice Boltzmann CFD, structural and thermal finite element analysis, orbital propagation, and attitude determination and control.
 
 <br>
 
@@ -22,38 +22,41 @@ Mechanical Engineering graduate building high-performance C++ and Rust physics s
 <tr>
 <td width="33%" align="center" valign="top">
 
-<img src="assets/ak-vortex-featured.webp" alt="AK-Vortex 3D re-entry capsule CFD flow field" width="100%" />
+<sub><code>CFD SOLVER</code></sub><br><br>
+<img src="assets/ak-vortex-featured.webp" alt="VortexCFD 3D re-entry capsule CFD flow field" width="100%" />
 
-### [AK-Vortex](https://github.com/ajeet-krish/AK-Vortex)
-**Pure-Rust GPU LBM &amp; Compressible CFD Solver**
+### [VortexCFD](https://github.com/ajeet-krish/vortex-cfd)
+**Agent-First Pure-Rust GPU CFD Solver**
 
-`Rust` · `Python`
+`Rust` · `wgpu` · `CLI`
 
-MRT collision · Smagorinsky LES · 11 3D studies · one-way FSI
-
-</td>
-<td width="33%" align="center" valign="top">
-
-<img src="assets/crucible-fea-featured.webp" alt="Crucible-FEA actuator housing thermal and shock stress contours" width="100%" />
-
-### [Crucible-FEA](https://github.com/ajeet-krish/Crucible-FEA)
-**C++20 Finite Element Structural Solver**
-
-`C++` · `Python`
-
-20 benchmarks · 82 tests · buckling, J2 plasticity, contact · 3D thermal
+3D LBM/WMLES, steady FVM, CHT, and 2D RANS · `sim-contract-v2` · `fsi-cht-exchange-v1` · 65 published studies
 
 </td>
 <td width="33%" align="center" valign="top">
 
-<img src="assets/humanoid-hand-featured.webp" alt="Humanoid dexterous hand open pose CAD render" width="100%" />
+<sub><code>FEA SOLVER</code></sub><br><br>
+<img src="assets/crucible-fea-featured.webp" alt="CrucibleFEA actuator housing thermal and shock stress contours" width="100%" />
+
+### [CrucibleFEA](https://github.com/ajeet-krish/crucible-fea)
+**Agent-First C++20 Finite Element Solver**
+
+`C++20` · `OpenMP` · `MCP`
+
+Structural, thermal, thermoelastic, buckling, J2 plasticity, contact · fail-closed verification · 104 tests · one-way FSI/CHT
+
+</td>
+<td width="33%" align="center" valign="top">
+
+<sub><code>HARDWARE + FEA</code></sub><br><br>
+<img src="assets/humanoid-hand-featured.webp" alt="Humanoid dexterous hand Rev C CAD render" width="100%" />
 
 ### [Humanoid Dexterous Hand](https://github.com/ajeet-krish/robotic-hand)
-**46-Body Dexterous Hand CAD**
+**Rev C 5-Finger Hand CAD &amp; Structural FEA**
 
-`Fusion` · `Python`
+`SolidCraft` · `ASME Y14.5` · `CrucibleFEA`
 
-Four-bar fingers · open, pinch, grasp poses · zero interference
+79 STEP solids · 4 verified poses · 4-sheet drawings · solution-verified Tet10 static, modal, and buckling FEA (Cases A to H)
 
 </td>
 </tr>
@@ -69,26 +72,17 @@ Four-bar fingers · open, pinch, grasp poses · zero interference
   </picture>
 </p>
 
-### Mechanical Design &amp; CAD
+### Hardware Systems (CAD + CFD/FEA)
 
 <table>
 <tr>
 <td width="33%" align="center" valign="top">
 
-<a href="https://github.com/ajeet-krish/piston-crankshaft-cad"><img src="assets/cad-piston-crankshaft-thumb.webp" alt="Piston-Crankshaft CAD four-piston assembly render" width="100%" /></a>
-
-<b><a href="https://github.com/ajeet-krish/piston-crankshaft-cad">Piston-Crankshaft</a></b><br>
-<code>Fusion</code> <code>FreeCAD</code> <code>GD&amp;T</code><br>
-4-piston inline assembly with ASME Y14.5 tolerancing, FEA validation, and DFM analysis
-
-</td>
-<td width="33%" align="center" valign="top">
-
 <a href="https://github.com/ajeet-krish/liquid-rocket-injector-plate"><img src="assets/cad-liquid-rocket-injector-thumb.webp" alt="Liquid rocket injector plate and manifold section render" width="100%" /></a>
 
 <b><a href="https://github.com/ajeet-krish/liquid-rocket-injector-plate">Liquid Rocket Injector Plate &amp; Manifold</a></b><br>
-<code>Fusion</code> <code>STEP AP214</code> <code>Python</code><br>
-Parametric four-body injector with 49 metering orifices, 12-window baffle, and watertight fluid domain
+<code>SolidCraft</code> <code>VortexCFD</code> <code>CrucibleFEA</code><br>
+Rev B 6-body injector with 49 orifices, Rev B3 ASME drawings, 3D LBM cold-flow CFD, and pressure-vessel Tet10 static FEA
 
 </td>
 <td width="33%" align="center" valign="top">
@@ -96,28 +90,28 @@ Parametric four-body injector with 49 metering orifices, 12-window baffle, and w
 <a href="https://github.com/ajeet-krish/avionics-liquid-cold-plate"><img src="assets/cad-avionics-cold-plate-thumb.webp" alt="Avionics liquid cold plate open top render" width="100%" /></a>
 
 <b><a href="https://github.com/ajeet-krish/avionics-liquid-cold-plate">Compact Spacecraft Avionics Liquid Cold Plate</a></b><br>
-<code>Fusion</code> <code>ASME Y14.5-2018</code> <code>STEP AP214</code><br>
-Four-body cold plate with three internal cores and a three-sheet Rev B2 drawing package
+<code>SolidCraft</code> <code>ASME Y14.5</code> <code>CHT CFD / FEA</code><br>
+4-body Z-flow cold plate with 3 internal cores, Rev B2 drawings, 12 hydraulic and 72 steady CHT cases, plus modal and proof-pressure FEA
+
+</td>
+<td width="33%" align="center" valign="top">
+
+<a href="https://github.com/ajeet-krish/robotic-hand"><img src="assets/cad-humanoid-hand-thumb.webp" alt="Humanoid dexterous hand open pose render" width="100%" /></a>
+
+<b><a href="https://github.com/ajeet-krish/robotic-hand">Humanoid Dexterous Hand</a></b><br>
+<code>SolidCraft</code> <code>ASME Y14.5</code> <code>CrucibleFEA</code><br>
+Rev C five-finger hand with 79 STEP solids, 4 verified poses, 4-sheet drawings, and multi-pose Tet10 static, modal, and buckling FEA
 
 </td>
 </tr>
 <tr>
 <td width="33%" align="center" valign="top">
 
-<a href="https://github.com/ajeet-krish/robotic-hand"><img src="assets/cad-humanoid-hand-thumb.webp" alt="Humanoid dexterous hand open pose render" width="100%" /></a>
-
-<b><a href="https://github.com/ajeet-krish/robotic-hand">Humanoid Dexterous Hand</a></b><br>
-<code>Fusion</code> <code>STEP AP214</code> <code>Python</code><br>
-46-body five-finger hand with four-bar fingers and verified open, pinch, and grasp poses
-
-</td>
-<td width="33%" align="center" valign="top">
-
 <a href="https://github.com/ajeet-krish/qdd-actuator-module"><img src="assets/cad-qdd-actuator-thumb.webp" alt="Hollow-bore QDD actuator quarter section render" width="100%" /></a>
 
 <b><a href="https://github.com/ajeet-krish/qdd-actuator-module">Hollow-Bore QDD Actuator Module</a></b><br>
-<code>Fusion</code> <code>ASME Y14.5-2018</code> <code>STEP AP214</code><br>
-15-body actuator with 4:1 planetary gearset, Ø14 mm hollow bore, and Rev B3 drawing package
+<code>SolidCraft</code> <code>ASME Y14.5</code> <code>CHT CFD / FEA</code><br>
+15-body 4:1 planetary actuator with Ø14 mm bore, Rev B3 drawings, 120 C thermal CHT ratings, and converged housing, carrier, and gear FEA
 
 </td>
 <td width="33%" align="center" valign="top">
@@ -125,8 +119,17 @@ Four-body cold plate with three internal cores and a three-sheet Rev B2 drawing 
 <a href="https://github.com/ajeet-krish/motorsport-rear-wing"><img src="assets/cad-gt-rear-wing-thumb.webp" alt="GT swan-neck rear wing V4 high-load Gurney CAD render" width="100%" /></a>
 
 <b><a href="https://github.com/ajeet-krish/motorsport-rear-wing">GT Swan-Neck Rear Wing</a></b><br>
-<code>Fusion</code> <code>STEP AP214</code> <code>Python</code><br>
-Parametric nine-body GT wing with four verified variants and fused CFD wall shells
+<code>SolidCraft</code> <code>VortexCFD</code> <code>CrucibleFEA</code><br>
+4-variant parametric GT wing with Rev B2 drawings, 3.0 mm LBM-LES external CFD, one-way Tet10 FSI, and solid and hollow modal FEA
+
+</td>
+<td width="33%" align="center" valign="top">
+
+<a href="https://github.com/ajeet-krish/piston-crankshaft-cad"><img src="assets/cad-piston-crankshaft-thumb.webp" alt="Piston-Crankshaft CAD four-piston assembly render" width="100%" /></a>
+
+<b><a href="https://github.com/ajeet-krish/piston-crankshaft-cad">Piston-Crankshaft</a></b><br>
+<code>Fusion</code> <code>ASME Y14.5</code> <code>CAD Only</code><br>
+13-component inline-4 rotating assembly with constrained mates, BOM, 2D crankshaft drawings, DFM rationale, and STEP exports
 
 </td>
 </tr>
@@ -135,28 +138,38 @@ Parametric nine-body GT wing with four verified variants and fused CFD wall shel
 <br>
 
 <details>
-<summary><b>CFD &amp; FEA Simulation</b> (5 projects)</summary>
+<summary><b>CFD, FEA &amp; Meshing</b> (6 projects)</summary>
 <br>
 
 <table>
 <tr>
 <td width="88" align="center">
-<img src="assets/ak-vortex-thumb.png" width="80" alt="AK-Vortex thumbnail" />
+<img src="assets/anvil-mesh-thumb.svg" width="80" alt="AnvilMesh tetrahedral CAD-to-mesh thumbnail" />
 </td>
 <td>
-<b><a href="https://github.com/ajeet-krish/AK-Vortex">AK-Vortex</a></b><br>
-<code>Rust</code> <code>Python</code><br>
-Pure-Rust GPU LBM and compressible FVM solver with 11 3D studies, 42 tests, and one-way FSI
+<b><a href="https://github.com/ajeet-krish/anvil-mesh">AnvilMesh</a></b><br>
+<code>Rust</code> <code>Gmsh</code> <code>OpenCASCADE</code><br>
+Agent-first CAD-to-mesh CLI converting STEP, BREP, and IGES to MSH 4.1 T10 and MSH 2.2 or SU2 meshes under <code>sim-contract-v2</code>
 </td>
 </tr>
 <tr>
 <td width="88" align="center">
-<img src="assets/crucible-fea-thumb.png" width="80" alt="Crucible-FEA actuator housing thermal and shock stress thumbnail" />
+<img src="assets/ak-vortex-thumb.png" width="80" alt="AK-Vortex CFD Studies thumbnail" />
 </td>
 <td>
-<b><a href="https://github.com/ajeet-krish/Crucible-FEA">Crucible-FEA</a></b><br>
-<code>C++</code> <code>Python</code><br>
-C++20 FEA solver with 20 benchmarks, 82 tests, 11 3D hardware studies, and GT wing FSI
+<b><a href="https://github.com/ajeet-krish/AK-Vortex">AK-Vortex CFD Studies</a></b><br>
+<code>VortexCFD</code> <code>Python</code> <code>React</code><br>
+65 aerospace and hardware CFD case studies, CAD geometry, and interactive report website consuming <code>vortex-cfd</code>. <a href="https://ajeet-krish.github.io/AK-Vortex/">Live site</a>
+</td>
+</tr>
+<tr>
+<td width="88" align="center">
+<img src="assets/crucible-fea-thumb.png" width="80" alt="CrucibleFEA Studies thumbnail" />
+</td>
+<td>
+<b><a href="https://github.com/ajeet-krish/FEA-studies">CrucibleFEA Studies</a></b><br>
+<code>CrucibleFEA</code> <code>C++</code> <code>Python</code><br>
+Aerospace, space, and robotics FEA case studies, CAD, and interactive portfolio website consuming <code>crucible-fea</code>. <a href="https://ajeet-krish.github.io/FEA-studies/">Live site</a>
 </td>
 </tr>
 <tr>
@@ -243,10 +256,20 @@ ADCS simulator with sensor models, EKF attitude determination, and FDIR
 </details>
 
 <details>
-<summary><b>Competitions &amp; Software</b> (6 projects)</summary>
+<summary><b>Competitions &amp; Software</b> (7 projects)</summary>
 <br>
 
 <table>
+<tr>
+<td width="88" align="center">
+<img src="assets/builder-day-mural-thumb.webp" width="80" alt="Builder Day Mural Toronto graffiti wall thumbnail" />
+</td>
+<td>
+<b><a href="https://github.com/ajeet-krish/Builder-Day-Mural">Builder Day Mural</a></b><br>
+<code>TypeScript</code> <code>React</code> <code>Supabase</code><br>
+Supabase Builder Day 2026 live collaborative QR graffiti wall on the Toronto skyline with real-time strokes, selfies, and 18-second day replay. <a href="https://builder-day-mural.vercel.app">Live site</a>
+</td>
+</tr>
 <tr>
 <td width="88" align="center">
 <img src="assets/gearflow-thumb.png" width="80" alt="GearFlow CFD agent thumbnail" />
@@ -431,6 +454,14 @@ Rules-plus-graph AML transaction monitoring and alert triage over the PKDD'99 fi
       <source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="assets/btn-linkedin-light.svg">
       <img src="assets/btn-linkedin-dark.svg" alt="LinkedIn" width="196" />
+    </picture>
+  </a>
+  &nbsp;
+  <a href="https://ajeetkrish.vercel.app/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="assets/btn-portfolio-light.svg">
+      <img src="assets/btn-portfolio-dark.svg" alt="Portfolio" width="196" />
     </picture>
   </a>
   &nbsp;
