@@ -49,7 +49,7 @@ Models how solid parts bend, vibrate, buckle, heat up, and share loads under mec
 <td width="33%" align="center" valign="top">
 
 <sub><code>HARDWARE + ANALYSIS</code></sub><br><br>
-<img src="assets/humanoid-hand-featured.webp" alt="Humanoid dexterous hand CAD render" width="100%" />
+<img src="assets/cad-humanoid-hand-thumb.webp" alt="Humanoid dexterous hand CAD render" width="100%" />
 
 ### [Humanoid Dexterous Hand](https://github.com/ajeet-krish/robotic-hand)
 **Five-Finger Robotic Hand &amp; Stress Study**
