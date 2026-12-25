@@ -6,7 +6,7 @@
   </picture>
 </p>
 
-Mechanical Engineering graduate building standalone C++20 and Rust physics solvers (VortexCFD, CrucibleFEA, AnvilMesh), CAD and CFD/FEA validated hardware systems, flight dynamics pipelines, and spacecraft GNC. My work spans GPU Lattice Boltzmann CFD, structural and thermal finite element analysis, orbital propagation, and attitude determination and control.
+Mechanical Engineering graduate interested in how fluids, heat, structures, and control systems behave in the real world. I build simulation tools to explore those physics from first principles, design mechanical hardware guided by analysis, and study how vehicles stay oriented and on course.
 
 <br>
 
@@ -22,41 +22,41 @@ Mechanical Engineering graduate building standalone C++20 and Rust physics solve
 <tr>
 <td width="33%" align="center" valign="top">
 
-<sub><code>CFD SOLVER</code></sub><br><br>
+<sub><code>FLUID SIMULATION</code></sub><br><br>
 <img src="assets/ak-vortex-featured.webp" alt="VortexCFD 3D re-entry capsule CFD flow field" width="100%" />
 
 ### [VortexCFD](https://github.com/ajeet-krish/vortex-cfd)
-**Agent-First Pure-Rust GPU CFD Solver**
+**GPU Fluid &amp; Heat Transfer Solver**
 
-`Rust` · `wgpu` · `CLI`
+`Rust` · `CFD`
 
-3D LBM/WMLES, steady FVM, CHT, and 2D RANS · `sim-contract-v2` · `fsi-cht-exchange-v1` · 65 published studies
+Simulates unsteady airflow, wake turbulence, and surface heat transfer across aerospace and hardware geometries
 
 </td>
 <td width="33%" align="center" valign="top">
 
-<sub><code>FEA SOLVER</code></sub><br><br>
+<sub><code>STRUCTURAL ANALYSIS</code></sub><br><br>
 <img src="assets/crucible-fea-featured.webp" alt="CrucibleFEA actuator housing thermal and shock stress contours" width="100%" />
 
 ### [CrucibleFEA](https://github.com/ajeet-krish/crucible-fea)
-**Agent-First C++20 Finite Element Solver**
+**Finite Element Analysis Solver**
 
-`C++20` · `OpenMP` · `MCP`
+`C++` · `FEA`
 
-Structural, thermal, thermoelastic, buckling, J2 plasticity, contact · fail-closed verification · 104 tests · one-way FSI/CHT
+Models how solid parts bend, vibrate, buckle, heat up, and share loads under mechanical and thermal contact
 
 </td>
 <td width="33%" align="center" valign="top">
 
-<sub><code>HARDWARE + FEA</code></sub><br><br>
-<img src="assets/humanoid-hand-featured.webp" alt="Humanoid dexterous hand Rev C CAD render" width="100%" />
+<sub><code>HARDWARE + ANALYSIS</code></sub><br><br>
+<img src="assets/humanoid-hand-featured.webp" alt="Humanoid dexterous hand CAD render" width="100%" />
 
 ### [Humanoid Dexterous Hand](https://github.com/ajeet-krish/robotic-hand)
-**Rev C 5-Finger Hand CAD &amp; Structural FEA**
+**Five-Finger Robotic Hand &amp; Stress Study**
 
-`SolidCraft` · `ASME Y14.5` · `CrucibleFEA`
+`CAD` · `FEA`
 
-79 STEP solids · 4 verified poses · 4-sheet drawings · solution-verified Tet10 static, modal, and buckling FEA (Cases A to H)
+Articulated mechanical hand designed for natural grasping poses, backed by stiffness, vibration, and buckling checks
 
 </td>
 </tr>
@@ -78,49 +78,49 @@ Structural, thermal, thermoelastic, buckling, J2 plasticity, contact · fail-clo
 <tr>
 <td width="33%" align="center" valign="top">
 
-<a href="https://github.com/ajeet-krish/liquid-rocket-injector-plate"><img src="assets/cad-liquid-rocket-injector-thumb.webp" alt="Liquid rocket injector plate and manifold section render" width="100%" /></a>
+<a href="https://github.com/ajeet-krish/rocket-thrust-chamber"><img src="assets/cad-rocket-thrust-chamber-thumb.webp" alt="Regeneratively cooled LOX/methane rocket thrust chamber render" width="100%" /></a>
 
-<b><a href="https://github.com/ajeet-krish/liquid-rocket-injector-plate">Liquid Rocket Injector Plate &amp; Manifold</a></b><br>
-<code>SolidCraft</code> <code>VortexCFD</code> <code>CrucibleFEA</code><br>
-Rev B 6-body injector with 49 orifices, Rev B3 ASME drawings, 3D LBM cold-flow CFD, and pressure-vessel Tet10 static FEA
-
-</td>
-<td width="33%" align="center" valign="top">
-
-<a href="https://github.com/ajeet-krish/avionics-liquid-cold-plate"><img src="assets/cad-avionics-cold-plate-thumb.webp" alt="Avionics liquid cold plate open top render" width="100%" /></a>
-
-<b><a href="https://github.com/ajeet-krish/avionics-liquid-cold-plate">Compact Spacecraft Avionics Liquid Cold Plate</a></b><br>
-<code>SolidCraft</code> <code>ASME Y14.5</code> <code>CHT CFD / FEA</code><br>
-4-body Z-flow cold plate with 3 internal cores, Rev B2 drawings, 12 hydraulic and 72 steady CHT cases, plus modal and proof-pressure FEA
+<b><a href="https://github.com/ajeet-krish/rocket-thrust-chamber">Rocket Thrust Chamber</a></b><br>
+<code>CAD</code> <code>CFD</code> <code>Heat Transfer</code><br>
+Regeneratively cooled rocket engine chamber exploring how fuel absorbs combustion heat while balancing nozzle expansion, wall temperature, and pressure drop
 
 </td>
 <td width="33%" align="center" valign="top">
 
-<a href="https://github.com/ajeet-krish/robotic-hand"><img src="assets/cad-humanoid-hand-thumb.webp" alt="Humanoid dexterous hand open pose render" width="100%" /></a>
+<a href="https://github.com/ajeet-krish/avionics-liquid-cold-plate"><img src="assets/cad-avionics-cold-plate-thumb.webp" alt="Avionics liquid cold plate exploded render" width="100%" /></a>
+
+<b><a href="https://github.com/ajeet-krish/avionics-liquid-cold-plate">Spacecraft Avionics Liquid Cold Plate</a></b><br>
+<code>CAD</code> <code>Heat Transfer</code> <code>FEA</code><br>
+Compact liquid-cooled plate for spacecraft electronics, studying how internal flow geometry trades cooling performance against pumping loss and structural stiffness
+
+</td>
+<td width="33%" align="center" valign="top">
+
+<a href="https://github.com/ajeet-krish/robotic-hand"><img src="assets/cad-humanoid-hand-thumb.webp" alt="Humanoid dexterous hand render" width="100%" /></a>
 
 <b><a href="https://github.com/ajeet-krish/robotic-hand">Humanoid Dexterous Hand</a></b><br>
-<code>SolidCraft</code> <code>ASME Y14.5</code> <code>CrucibleFEA</code><br>
-Rev C five-finger hand with 79 STEP solids, 4 verified poses, 4-sheet drawings, and multi-pose Tet10 static, modal, and buckling FEA
+<code>CAD</code> <code>Robotics</code> <code>FEA</code><br>
+Multi-finger articulated hand built around compact linkage motion, balanced grasping loads, and structural verification across key hand poses
 
 </td>
 </tr>
 <tr>
 <td width="33%" align="center" valign="top">
 
-<a href="https://github.com/ajeet-krish/qdd-actuator-module"><img src="assets/cad-qdd-actuator-thumb.webp" alt="Hollow-bore QDD actuator quarter section render" width="100%" /></a>
+<a href="https://github.com/ajeet-krish/qdd-actuator-module"><img src="assets/cad-qdd-actuator-thumb.webp" alt="Hollow-bore QDD actuator render" width="100%" /></a>
 
 <b><a href="https://github.com/ajeet-krish/qdd-actuator-module">Hollow-Bore QDD Actuator Module</a></b><br>
-<code>SolidCraft</code> <code>ASME Y14.5</code> <code>CHT CFD / FEA</code><br>
-15-body 4:1 planetary actuator with Ø14 mm bore, Rev B3 drawings, 120 C thermal CHT ratings, and converged housing, carrier, and gear FEA
+<code>CAD</code> <code>Thermal</code> <code>FEA</code><br>
+Compact robotic joint actuator combining planetary gearing and a pass-through cable bore, evaluated for thermal limits and load paths through the housing and gears
 
 </td>
 <td width="33%" align="center" valign="top">
 
-<a href="https://github.com/ajeet-krish/motorsport-rear-wing"><img src="assets/cad-gt-rear-wing-thumb.webp" alt="GT swan-neck rear wing V4 high-load Gurney CAD render" width="100%" /></a>
+<a href="https://github.com/ajeet-krish/motorsport-rear-wing"><img src="assets/cad-gt-rear-wing-thumb.webp" alt="GT swan-neck rear wing render" width="100%" /></a>
 
 <b><a href="https://github.com/ajeet-krish/motorsport-rear-wing">GT Swan-Neck Rear Wing</a></b><br>
-<code>SolidCraft</code> <code>VortexCFD</code> <code>CrucibleFEA</code><br>
-4-variant parametric GT wing with Rev B2 drawings, 3.0 mm LBM-LES external CFD, one-way Tet10 FSI, and solid and hollow modal FEA
+<code>CAD</code> <code>CFD</code> <code>FEA</code><br>
+Parametric motorsport wing exploring how airfoil profile and mounting geometry shape downforce, aerodynamic drag, and structural deflection under load
 
 </td>
 <td width="33%" align="center" valign="top">
@@ -128,8 +128,8 @@ Rev C five-finger hand with 79 STEP solids, 4 verified poses, 4-sheet drawings, 
 <a href="https://github.com/ajeet-krish/piston-crankshaft-cad"><img src="assets/cad-piston-crankshaft-thumb.webp" alt="Piston-Crankshaft CAD four-piston assembly render" width="100%" /></a>
 
 <b><a href="https://github.com/ajeet-krish/piston-crankshaft-cad">Piston-Crankshaft</a></b><br>
-<code>Fusion</code> <code>ASME Y14.5</code> <code>CAD Only</code><br>
-13-component inline-4 rotating assembly with constrained mates, BOM, 2D crankshaft drawings, DFM rationale, and STEP exports
+<code>CAD</code> <code>Kinematics</code> <code>DFM</code><br>
+Inline-four rotating assembly focusing on constrained motion, reciprocating balance, assembly clearances, and practical manufacturing drawings
 
 </td>
 </tr>
@@ -148,8 +148,8 @@ Rev C five-finger hand with 79 STEP solids, 4 verified poses, 4-sheet drawings, 
 </td>
 <td>
 <b><a href="https://github.com/ajeet-krish/anvil-mesh">AnvilMesh</a></b><br>
-<code>Rust</code> <code>Gmsh</code> <code>OpenCASCADE</code><br>
-Agent-first CAD-to-mesh CLI converting STEP, BREP, and IGES to MSH 4.1 T10 and MSH 2.2 or SU2 meshes under <code>sim-contract-v2</code>
+<code>Rust</code> <code>Meshing</code><br>
+Turns 3D CAD geometry into analysis-ready meshes so fluid and structural solvers can discretize complex shapes reliably
 </td>
 </tr>
 <tr>
@@ -158,8 +158,8 @@ Agent-first CAD-to-mesh CLI converting STEP, BREP, and IGES to MSH 4.1 T10 and M
 </td>
 <td>
 <b><a href="https://github.com/ajeet-krish/AK-Vortex">AK-Vortex CFD Studies</a></b><br>
-<code>VortexCFD</code> <code>Python</code> <code>React</code><br>
-65 aerospace and hardware CFD case studies, CAD geometry, and interactive report website consuming <code>vortex-cfd</code>. <a href="https://ajeet-krish.github.io/AK-Vortex/">Live site</a>
+<code>CFD</code> <code>Aerospace</code><br>
+A collection of aerospace and hardware flow studies showing how drag, lift, wakes, and heat transfer emerge from geometry. <a href="https://ajeet-krish.github.io/AK-Vortex/">Live site</a>
 </td>
 </tr>
 <tr>
@@ -168,8 +168,8 @@ Agent-first CAD-to-mesh CLI converting STEP, BREP, and IGES to MSH 4.1 T10 and M
 </td>
 <td>
 <b><a href="https://github.com/ajeet-krish/FEA-studies">CrucibleFEA Studies</a></b><br>
-<code>CrucibleFEA</code> <code>C++</code> <code>Python</code><br>
-Aerospace, space, and robotics FEA case studies, CAD, and interactive portfolio website consuming <code>crucible-fea</code>. <a href="https://ajeet-krish.github.io/FEA-studies/">Live site</a>
+<code>FEA</code> <code>Structures</code><br>
+Structural and thermal case studies across aerospace and robotics, illustrating how parts carry loads, deform, and resist failure. <a href="https://ajeet-krish.github.io/FEA-studies/">Live site</a>
 </td>
 </tr>
 <tr>
@@ -178,8 +178,8 @@ Aerospace, space, and robotics FEA case studies, CAD, and interactive portfolio 
 </td>
 <td>
 <b><a href="https://github.com/ajeet-krish/Hypersonic-Apollo-CFD">Hypersonic Body CFD</a></b><br>
-<code>Python</code> <code>SU2</code> <code>Gmsh</code><br>
-Apollo CM re-entry RANS analysis at Mach 5 to 15.6, validated against analytical solutions
+<code>CFD</code> <code>Aerothermodynamics</code><br>
+High-speed re-entry flow around a blunt capsule, exploring bow shocks, heating, and agreement with classical analytical theory
 </td>
 </tr>
 <tr>
@@ -188,8 +188,8 @@ Apollo CM re-entry RANS analysis at Mach 5 to 15.6, validated against analytical
 </td>
 <td>
 <b><a href="https://github.com/ajeet-krish/Rocket-Nozzle-CFD">Rocket Nozzle CFD</a></b><br>
-<code>Python</code> <code>SU2</code> <code>Gmsh</code><br>
-Compressible Euler and RANS analysis of converging-diverging nozzles with triple validation and parametric sweeps
+<code>CFD</code> <code>Propulsion</code><br>
+Compressible flow through converging-diverging nozzles, connecting shock behavior and expansion ratio to thrust efficiency
 </td>
 </tr>
 <tr>
@@ -198,8 +198,8 @@ Compressible Euler and RANS analysis of converging-diverging nozzles with triple
 </td>
 <td>
 <b><a href="https://github.com/ajeet-krish/Soccer-CFD">The Aerodynamics of Soccer</a></b><br>
-<code>Python</code> <code>PhiFlow</code> <code>SU2</code><br>
-Magnus effect, vortex shedding, wake drafting, and tactical formation flow
+<code>CFD</code> <code>Fluid Mechanics</code><br>
+Everyday aerodynamics made visual: spin-driven curve, alternating wakes, drafting, and how player spacing alters airflow
 </td>
 </tr>
 </table>
@@ -217,8 +217,8 @@ Magnus effect, vortex shedding, wake drafting, and tactical formation flow
 </td>
 <td>
 <b><a href="https://github.com/ajeet-krish/zenith">Zenith</a></b><br>
-<code>React</code> <code>C++</code> <code>TypeScript</code><br>
-Interactive satellite mission planner and orbital mechanics educational tool
+<code>Orbital Mechanics</code> <code>Web</code><br>
+Interactive satellite mission planner built to make orbits, maneuvers, and trajectory trade-offs intuitive to explore
 </td>
 </tr>
 <tr>
@@ -227,8 +227,8 @@ Interactive satellite mission planner and orbital mechanics educational tool
 </td>
 <td>
 <b><a href="https://github.com/ajeet-krish/Talon">Talon</a></b><br>
-<code>Rust</code> <code>React</code> <code>Python</code><br>
-Browser UAV autopilot simulator with a Rust GNC core (15-state EKF, NLGL guidance, cascaded PID), 3D flight replay, telemetry, and MAVLink software-in-the-loop
+<code>Rust</code> <code>Flight Control</code><br>
+Aircraft autopilot simulator covering state estimation, path following, stability control, and live flight replay in the browser
 </td>
 </tr>
 <tr>
@@ -237,8 +237,8 @@ Browser UAV autopilot simulator with a Rust GNC core (15-state EKF, NLGL guidanc
 </td>
 <td>
 <b><a href="https://github.com/ajeet-krish/AstroSim">AstroSim</a></b><br>
-<code>C++</code> <code>Eigen3</code> <code>ImGui</code><br>
-ADCS simulator with sensor models, EKF attitude determination, and FDIR
+<code>C++</code> <code>Spacecraft GNC</code><br>
+Spacecraft orientation simulator modeling noisy sensors, attitude estimation, pointing control, and fault detection
 </td>
 </tr>
 <tr>
@@ -247,8 +247,8 @@ ADCS simulator with sensor models, EKF attitude determination, and FDIR
 </td>
 <td>
 <b><a href="https://github.com/ajeet-krish/SwarmGNC">SwarmGNC</a></b><br>
-<code>C++</code> <code>Python</code> <code>Rust</code><br>
-7-drone swarm with LQR control, artificial potential fields, FDIR, and Rust GCS
+<code>Control</code> <code>Autonomy</code><br>
+Coordinated multi-drone flight exploring optimal control, collision avoidance, fault handling, and ground-station monitoring
 </td>
 </tr>
 </table>
@@ -266,8 +266,8 @@ ADCS simulator with sensor models, EKF attitude determination, and FDIR
 </td>
 <td>
 <b><a href="https://github.com/ajeet-krish/Builder-Day-Mural">Builder Day Mural</a></b><br>
-<code>TypeScript</code> <code>React</code> <code>Supabase</code><br>
-Supabase Builder Day 2026 live collaborative QR graffiti wall on the Toronto skyline with real-time strokes, selfies, and 18-second day replay. <a href="https://builder-day-mural.vercel.app">Live site</a>
+<code>Web</code> <code>Realtime</code><br>
+Collaborative live drawing wall created for Supabase Builder Day, combining shared canvas strokes, snapshots, and a full-day time-lapse replay. <a href="https://builder-day-mural.vercel.app">Live site</a>
 </td>
 </tr>
 <tr>
@@ -276,8 +276,8 @@ Supabase Builder Day 2026 live collaborative QR graffiti wall on the Toronto sky
 </td>
 <td>
 <b><a href="https://github.com/ajeet-krish/gearflow">GearFlow</a></b><br>
-<code>React</code> <code>TypeScript</code> <code>Python</code> <code>Rust</code><br>
-Meta Global AI hackathon: agentic interface where an AI sets up, runs, and explains CFD simulations from plain language. <a href="https://gearflow-five.vercel.app">Live site</a>
+<code>AI</code> <code>CFD</code><br>
+Hackathon project that lowers the barrier to fluid simulation by letting users describe flow problems in plain language. <a href="https://gearflow-five.vercel.app">Live site</a>
 </td>
 </tr>
 <tr>
@@ -286,8 +286,8 @@ Meta Global AI hackathon: agentic interface where an AI sets up, runs, and expla
 </td>
 <td>
 <b><a href="https://github.com/ajeet-krish/stormfund">Storm Fund</a></b><br>
-<code>Python</code> <code>React</code><br>
-Sheridan Datathon: visualizes a bank account as a live weather forecast with runway analysis and shock simulation. <a href="https://www.stormfund.work">Live site</a>
+<code>Data</code> <code>Web</code><br>
+Datathon project framing personal cash flow as a weather forecast to make financial resilience and stress scenarios easy to read. <a href="https://www.stormfund.work">Live site</a>
 </td>
 </tr>
 <tr>
@@ -296,8 +296,8 @@ Sheridan Datathon: visualizes a bank account as a live weather forecast with run
 </td>
 <td>
 <b><a href="https://github.com/ajeet-krish/cybersend">CyberSend</a></b><br>
-<code>Swift</code> <code>SwiftUI</code> <code>Core ML</code><br>
-Local-first iOS bouldering logbook: sessions, grades, photo tagging, on-device pose ML, zero accounts
+<code>iOS</code> <code>Computer Vision</code><br>
+Private on-device bouldering logbook for tracking climbing sessions, route grades, photos, and body movement without needing an account
 </td>
 </tr>
 <tr>
@@ -306,8 +306,8 @@ Local-first iOS bouldering logbook: sessions, grades, photo tagging, on-device p
 </td>
 <td>
 <b><a href="https://github.com/ajeet-krish/halftime">Halftime</a></b><br>
-<code>React</code> <code>Rust</code> <code>Solana</code><br>
-Read-only sports prediction market cockpit with ESPN match telemetry, integer-cent PnL engine, and Solana devnet provenance. <a href="https://halftimesports.vercel.app">Live site</a>
+<code>Web</code> <code>Analytics</code><br>
+Sports market dashboard pairing live match context with transparent profit-and-loss tracking and auditable event history. <a href="https://halftimesports.vercel.app">Live site</a>
 </td>
 </tr>
 <tr>
@@ -316,8 +316,8 @@ Read-only sports prediction market cockpit with ESPN match telemetry, integer-ce
 </td>
 <td>
 <b><a href="https://github.com/ajeet-krish/void-chaser">Void Chaser</a></b><br>
-<code>Next.js</code> <code>TypeScript</code> <code>Three.js</code><br>
-Browser 3D endless space dash with deterministic runner, Flight Director HUD, and 6-tool MCP endpoint. <a href="https://factsheet-stimulus-parched-swear.artifacts.sant.ai">Live site</a>
+<code>3D</code> <code>Game</code><br>
+Browser-based 3D space runner built around predictable physics, a clean flight-style heads-up display, and responsive controls. <a href="https://factsheet-stimulus-parched-swear.artifacts.sant.ai">Live site</a>
 </td>
 </tr>
 <tr>
@@ -326,8 +326,8 @@ Browser 3D endless space dash with deterministic runner, Flight Director HUD, an
 </td>
 <td>
 <b><a href="https://github.com/AshraySikka/NASA-Space-App">EMBER</a></b><br>
-<code>TypeScript</code> <code>Python</code> <code>Three.js</code><br>
-NASA Space Apps fire-safety evidence mapper with 3D flame simulator, flammability map, and citation-linked ratings. <a href="https://nasa-space-app-six.vercel.app/">Live site</a>
+<code>NASA Space Apps</code> <code>3D</code><br>
+Fire-safety research tool pairing an interactive flame visualization with material flammability data grounded in published citations. <a href="https://nasa-space-app-six.vercel.app/">Live site</a>
 </td>
 </tr>
 </table>
@@ -345,8 +345,8 @@ NASA Space Apps fire-safety evidence mapper with 3D flame simulator, flammabilit
 </td>
 <td>
 <b><a href="https://github.com/ajeet-krish/goc-rates-monitor">GoC Rates Monitor</a></b><br>
-<code>Python</code> <code>SolidJS</code><br>
-Daily Government of Canada rates desk: 2 year and 10 year yields, curve shape, funding cost, and inflation, with fail-closed verification. <a href="https://ajeet-krish.github.io/goc-rates-monitor/">Live site</a>
+<code>Rates</code> <code>Data</code><br>
+Daily monitor for Government of Canada bond yields, curve shape, funding costs, and inflation trends with automated data checks. <a href="https://ajeet-krish.github.io/goc-rates-monitor/">Live site</a>
 </td>
 </tr>
 <tr>
@@ -355,8 +355,8 @@ Daily Government of Canada rates desk: 2 year and 10 year yields, curve shape, f
 </td>
 <td>
 <b><a href="https://github.com/ajeet-krish/settlement-race">Settlement Race</a></b><br>
-<code>Rust</code> <code>TypeScript</code> <code>Solana</code><br>
-Tokenized USD/CAD exchange on Solana devnet racing sequential pay-first settlement against atomic delivery-versus-payment from one trade ticket, with hash-chained provenance anchored on chain
+<code>Settlement</code> <code>Risk</code><br>
+Side-by-side demonstration contrasting sequential payment settlement against simultaneous delivery-versus-payment to show how counterparty risk changes
 </td>
 </tr>
 <tr>
@@ -365,8 +365,8 @@ Tokenized USD/CAD exchange on Solana devnet racing sequential pay-first settleme
 </td>
 <td>
 <b><a href="https://github.com/ajeet-krish/venture-debt-engine">Venture Debt Engine</a></b><br>
-<code>Python</code> <code>TypeScript</code><br>
-Venture debt sizing, pricing, schedules, and covenant engine with integer cents arithmetic and an independent verify gate. <a href="https://ajeet-krish.github.io/venture-debt-engine/">Live site</a>
+<code>Finance</code> <code>Modeling</code><br>
+Educational modeling tool for venture debt sizing, pricing, repayment schedules, and covenant monitoring with independent validation checks. <a href="https://ajeet-krish.github.io/venture-debt-engine/">Live site</a>
 </td>
 </tr>
 <tr>
@@ -375,8 +375,8 @@ Venture debt sizing, pricing, schedules, and covenant engine with integer cents 
 </td>
 <td>
 <b><a href="https://github.com/ajeet-krish/aml-sentinel">AML Sentinel</a></b><br>
-<code>Python</code><br>
-Rules-plus-graph AML transaction monitoring and alert triage over the PKDD'99 financial ledger, with deterministic byte-identical builds and golden fixtures
+<code>Python</code> <code>Graph Analysis</code><br>
+Explores how rule-based checks and network relationships work together to flag unusual financial transactions and prioritize alerts
 </td>
 </tr>
 </table>
