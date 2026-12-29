@@ -223,12 +223,12 @@ Interactive satellite mission planner built to make orbits, maneuvers, and traje
 </tr>
 <tr>
 <td width="88" align="center">
-<img src="assets/talon-thumb.png" width="80" alt="Talon mission planner thumbnail" />
+<img src="assets/talon-thumb.png" width="80" alt="Talon robotics and drone autonomy simulator thumbnail" />
 </td>
 <td>
 <b><a href="https://github.com/ajeet-krish/Talon">Talon</a></b><br>
-<code>Rust</code> <code>Flight Control</code><br>
-Aircraft autopilot simulator covering state estimation, path following, stability control, and live flight replay in the browser
+<code>Robotics</code> <code>Autonomy</code><br>
+Ground rover and 3D quadrotor simulator covering onboard LiDAR sensing, obstacle avoidance, wind and fault testing, and mission replay
 </td>
 </tr>
 <tr>
